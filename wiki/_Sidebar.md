@@ -12,6 +12,7 @@
 - [[Calendar Integration]]
 - [[GitLab Sharing]]
 - [[Settings]]
+- [[Command Line]]
 - [[Updates]]
 - [[Keyboard Shortcuts]]
 - [[Privacy]]

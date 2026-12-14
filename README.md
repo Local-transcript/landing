@@ -3,7 +3,9 @@
 Live at **https://transcript.sierock.com** (Vercel).
 
 Static site, no build step, no dependencies: `index.html` + `styles.css` + `app.js` + `site.js` + `assets/`.
-App repo: [GrzeskoByte/local-transcript](https://github.com/GrzeskoByte/local-transcript).
+Part of the [Local-transcript](https://github.com/Local-transcript) organization:
+[`core`](https://github.com/Local-transcript/core) (the `ltcd` service, `ltc` CLI and terminal UI),
+[`ui`](https://github.com/Local-transcript/ui) (the desktop app) and this site.
 
 ## Preview
 
@@ -22,26 +24,31 @@ Wiki tab once so GitHub creates the wiki repo). See `wiki/Contributing-to-the-Wi
 
 ## Downloads / binaries
 
-The download section reads the app repo's **GitHub Releases** live
-(`api.github.com/repos/GrzeskoByte/local-transcript/releases`). Each version is
-published as one release per platform by the app's `release.yml` workflow:
+The download section reads **GitHub Releases** live from two repositories and merges
+them: `Local-transcript/ui` (0.2 and later) first, then the original
+`GrzeskoByte/local-transcript` (0.1.x, including the last macOS builds). A version found
+in the first repository wins. Each version is published as one release per platform by
+the app's `release.yml` workflow:
 
 | Release tag | Files |
 | --- | --- |
 | `v<ver>-windows` | `LocalTranscriber_<ver>_windows_{x64,arm64}-setup.exe`, `_windows_x64.msi` |
-| `v<ver>-macos` | `LocalTranscriber_<ver>_macos_{arm64,x64}.dmg` |
 | `v<ver>-ubuntu` | `LocalTranscriber_<ver>_linux_{amd64,arm64}.{deb,AppImage,rpm}` |
+| `v<ver>-macos` (0.1.x only) | `LocalTranscriber_<ver>_macos_{arm64,x64}.dmg` |
 
-The page merges them back into one entry per version and always shows the newest
-one: the version number, hero button and file list all come from the API on every
-visit, so publishing a release updates the site with no change here. Other tags
-(the app's `updater` release that holds `latest.json`) and non-installer files
-(`.sig`, `SHA256SUMS.txt`) are ignored. While a new version is still building for
-some platforms, each platform falls back to its newest release that has files.
+macOS is not supported since 0.2: there is no macOS tab; Mac visitors get a note
+pointing at the last 0.1 build in the version history. The core-only packages
+(`Local-transcript/core` releases) are linked from the **Terminal** section, not listed.
+
+The page always shows the newest version: the version number, hero button and file list
+all come from the API on every visit, so publishing a release updates the site with no
+change here. Other tags (the app's `updater` release that holds `latest.json`) and
+non-installer files (`.sig`, `SHA256SUMS.txt`) are ignored. While a new version is still
+building for some platforms, each platform falls back to its newest release that has files.
 Draft releases are not visible to the API, so they don't show up until published.
 
 If GitHub is unreachable or rate-limited (60 unauthenticated requests/hour per
-IP), the buttons link to GitHub Releases instead. Nothing is stored on the
+IP; one visit uses two), the buttons link to GitHub Releases instead. Nothing is stored on the
 visitor's device (the theme picker lasts for the current page only) — see `privacy.html`.
 
 ## Analytics
@@ -57,7 +64,7 @@ other hosts) they 404 harmlessly.
 Two sources, because not every download goes through this site:
 
 - **Clicks on this site** — `app.js` sends a Vercel custom event `Download` with
-  `file` (asset name, e.g. `LocalTranscriber_1.2.0_macos_arm64.dmg`, or
+  `file` (asset name, e.g. `LocalTranscriber_0.2.0_linux_amd64.AppImage`, or
   `GitHub Releases page` for the fallback links) and `from` (`hero`,
   `recommended`, `file-list`, `release-history`, `footer-cta`, `fallback`,
   `other`). See it under **Analytics → Events** in Vercel. Custom events need a
@@ -66,8 +73,9 @@ Two sources, because not every download goes through this site:
   directly, the in-app updater) — GitHub's per-file `download_count`, which is
   the complete total:
 
-      curl -s 'https://api.github.com/repos/GrzeskoByte/local-transcript/releases?per_page=100' \
-        | jq -r '.[] | .assets[] | "\(.download_count)\t\(.name)"' | sort -rn
+      for r in Local-transcript/ui GrzeskoByte/local-transcript; do
+        curl -s "https://api.github.com/repos/$r/releases?per_page=100"
+      done | jq -r '.[] | .assets[] | "\(.download_count)\t\(.name)"' | sort -rn
 
   The **Download counter** in the download section shows this live: the sum of
   `download_count` over every installer (`.dmg`, `.exe`, `.msi`, `.AppImage`,

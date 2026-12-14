@@ -1,12 +1,15 @@
 # Installation
 
-Local Transcriber is free and needs no account. Download it from the **Download** section of [transcript.sierock.com](https://transcript.sierock.com/#download) or straight from [GitHub Releases](https://github.com/GrzeskoByte/local-transcript/releases).
+Local Transcriber is free and needs no account. Download it from the **Download** section of [transcript.sierock.com](https://transcript.sierock.com/#download) or straight from [GitHub Releases](https://github.com/Local-transcript/ui/releases).
+
+> **macOS is not supported for now.** 0.2 ships for Windows and Linux. The last macOS build is 0.1.28, on the [0.1 releases page](https://github.com/GrzeskoByte/local-transcript/releases); it gets no updates.
+>
+> **Coming from 0.1.x?** 0.2 moved to the [Local-transcript](https://github.com/Local-transcript) organization, so the 0.1 app won't offer it as an update. Install it once by hand; your meetings, recordings and settings are imported on first launch.
 
 ## System requirements
 
 | Platform | Requirement |
 | --- | --- |
-| macOS | macOS 12 Monterey or later, Apple Silicon or Intel |
 | Windows | Windows 10 or 11 (x64 or ARM64), with the WebView2 runtime (already installed on Windows 10/11) |
 | Linux | x86_64 or ARM64 with `webkit2gtk-4.1` (Ubuntu 22.04+, Debian, Fedora, openSUSE…) |
 
@@ -14,14 +17,10 @@ Disk space: the app itself is small (about 10–80 MB depending on the package).
 
 ## 1. Pick your download
 
-![Download section, macOS tab](images/landing-download-mac.png)
-
-Open the website and scroll to **Download** (or click **Download for <your OS>** at the top). The site detects your operating system and processor and marks the best file **Recommended**. You can switch platforms with the **macOS / Windows / Linux** tabs.
+Open the website and scroll to **Download** (or click **Download for <your OS>** at the top). The site detects your operating system and processor and marks the best file **Recommended**. You can switch platforms with the **Windows / Linux** tabs.
 
 | Platform | File | Best for |
 | --- | --- | --- |
-| macOS | `LocalTranscriber_<ver>_macos_arm64.dmg` | Apple Silicon (M1/M2/M3/M4) |
-| macOS | `LocalTranscriber_<ver>_macos_x64.dmg` | Intel Macs |
 | Windows | `LocalTranscriber_<ver>_windows_x64-setup.exe` | Most PCs |
 | Windows | `LocalTranscriber_<ver>_windows_arm64-setup.exe` | ARM laptops (Snapdragon) |
 | Windows | `LocalTranscriber_<ver>_windows_x64.msi` | Managed / Intune / silent installs |
@@ -32,16 +31,6 @@ Open the website and scroll to **Download** (or click **Download for <your OS>**
 > If the site can't reach GitHub, the buttons send you to the GitHub Releases page instead. Download from there.
 
 ## 2. Install
-
-### macOS
-
-1. Open the `.dmg` and drag **Local Transcriber** into **Applications**.
-2. Launch it. When macOS asks for the microphone, click **Allow**.
-3. If macOS blocks the first launch (early builds are not notarized yet), go to **System Settings → Privacy & Security → Open Anyway**, or right-click the app and choose **Open**. From a terminal:
-
-   ```sh
-   xattr -dr com.apple.quarantine "/Applications/Local Transcribe.app"
-   ```
 
 ### Windows
 
@@ -78,7 +67,6 @@ Each file in the download list shows the start of its SHA-256 checksum, with a c
 
 | OS | Command |
 | --- | --- |
-| macOS | `shasum -a 256 <file>` |
 | Windows | `certutil -hashfile <file> SHA256` |
 | Linux | `sha256sum <file>` |
 
@@ -86,16 +74,32 @@ Each file in the download list shows the start of its SHA-256 checksum, with a c
 
 Every version and every file is listed under **All binaries & versions** on the website. You can filter it by platform. See [[Website Tour#all-binaries--versions]].
 
+## Command line only (no desktop app)
+
+For servers and terminal-only setups, install the **core packages** from [Local-transcript/core releases](https://github.com/Local-transcript/core/releases): `ltcd` (the service), `ltc` (CLI + terminal UI), the whisper.cpp engine and speaker detection.
+
+| Platform | File |
+| --- | --- |
+| Linux | `local-transcript-core-<ver>-linux-{amd64,arm64}.tar.gz` — unpack anywhere, keep the files together |
+| Debian / Ubuntu | `local-transcript-core-<ver>-linux-{amd64,arm64}.deb` — `sudo apt install ./<file>`; puts `ltc` and `ltcd` on your PATH |
+| Windows | `local-transcript-core-<ver>-windows-{x64,arm64}.zip` |
+
+See [[Command Line]].
+
 ## Build from source
 
-You need Node 20+, Rust and the [Tauri prerequisites](https://tauri.app/start/prerequisites/) for your OS.
+The core needs Rust; the desktop app also needs Node 20+ and the [Tauri prerequisites](https://tauri.app/start/prerequisites/) for your OS.
 
 ```sh
-git clone https://github.com/GrzeskoByte/local-transcript
-cd local-transcript
-npm install --ignore-scripts
-npm run tauri:build
-# installers → src-tauri/target/release/bundle/
+# the core: service + CLI + terminal UI
+git clone https://github.com/Local-transcript/core
+cd core && cargo build --release      # → target/release/ltcd, ltc
+
+# the desktop app (bundles the core)
+git clone https://github.com/Local-transcript/ui
+cd ui && npm install --ignore-scripts
+scripts/build-core.sh x86_64-unknown-linux-gnu
+npm run tauri:build                   # installers → src-tauri/target/release/bundle/
 ```
 
 Next: [[Getting Started]]

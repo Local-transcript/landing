@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Local Transcriber — private, on-device meeting transcription</title>
-  <meta name="description" content="Record any meeting, transcribe it with whisper.cpp or Parakeet on your own GPU, and summarize it with a local LLM. Your audio never leaves your machine. Free for macOS, Windows and Linux.">
+  <meta name="description" content="Record any meeting, transcribe it with whisper.cpp or Parakeet on your own computer, and summarize it with a local LLM. A desktop app, a command line and a terminal UI. Your audio never leaves your machine. Free for Windows and Linux.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="assets/logo.svg?v=3" type="image/svg+xml">
   <link rel="canonical" href="https://transcript.sierock.com/">
   <meta name="google-site-verification" content="YS9kSE-crBoOUmGSIzmvV2GHFn5QhtA5LWs3dr0jTIc">
   <meta property="og:title" content="Local Transcriber — every meeting, every word, on your device">
-  <meta property="og:description" content="Private desktop meeting recorder with native GPU transcription and local AI summaries. macOS · Windows · Linux.">
+  <meta property="og:description" content="Private meeting recorder with on-device transcription and local AI summaries — desktop app, CLI and terminal UI. Windows · Linux.">
   <meta property="og:image" content="https://transcript.sierock.com/assets/og-image.jpg?v=3">
   <meta property="og:url" content="https://transcript.sierock.com/">
   <meta property="og:type" content="website">
@@ -26,15 +26,15 @@
   "url": "https://transcript.sierock.com/",
   "description": "Private desktop meeting recorder with on-device transcription and local AI summaries.",
   "applicationCategory": "BusinessApplication",
-  "operatingSystem": "macOS, Windows, Linux",
+  "operatingSystem": "Windows, Linux",
   "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "USD"
   },
-  "license": "https://github.com/GrzeskoByte/local-transcript/blob/main/LICENSE",
+  "license": "https://github.com/Local-transcript/ui/blob/main/LICENSE",
   "image": "https://transcript.sierock.com/assets/og-image.jpg",
-  "sameAs": "https://github.com/GrzeskoByte/local-transcript",
+  "sameAs": "https://github.com/Local-transcript",
   "author": {
     "@type": "Person",
     "@id": "https://sierock.com/#person",
@@ -54,12 +54,13 @@
     <span class="navlinks">
       <a class="nl" href="#how">How it works</a>
       <a class="nl" href="#features">Features</a>
+      <a class="nl" href="#cli">Terminal</a>
       <a class="nl" href="#privacy">Privacy</a>
       <a class="nl" href="#server">Self-host</a>
       <a class="nl x" href="#releases-all">All versions</a>
       <a class="nl y" href="#faq">FAQ</a>
-      <a class="nl y" href="https://github.com/GrzeskoByte/local-transcript-landing/wiki" target="_blank" rel="noopener">Docs</a>
-      <a class="nl x" href="https://github.com/GrzeskoByte/local-transcript" target="_blank" rel="noopener">GitHub</a>
+      <a class="nl y" href="https://github.com/Local-transcript/landing/wiki" target="_blank" rel="noopener">Docs</a>
+      <a class="nl x" href="https://github.com/Local-transcript" target="_blank" rel="noopener">GitHub</a>
     </span>
     <span class="topbar-fill" aria-hidden="true"></span>
     <button class="thbtn" id="themeBtn" aria-expanded="false" aria-controls="themePop" aria-label="Theme colours"><i style="background: var(--pink)"></i><i style="background: var(--hot)"></i><span class="lbl">Theme</span></button>
@@ -86,13 +87,13 @@
     <div class="hero-row">
       <div class="hero-copy">
         <p class="kicker">Never leaves your machine.</p>
-        <p class="lede">Local Transcriber records your calls, transcribes them with whisper.cpp or Parakeet on your own GPU, and turns them into summaries your team can use. No account. No cloud. No uploads.</p>
+        <p class="lede">Local Transcriber records your calls, transcribes them with whisper.cpp or Parakeet on your own computer, and turns them into summaries your team can use — from the desktop app or your terminal. No account. No cloud. No uploads.</p>
         <div class="ctas">
           <a class="go sh-md" href="#download" id="heroDl">↓ <span id="heroDlText">Download for free</span></a>
           <a class="go light sh-md" href="#tour">▶ Watch the 15s tour</a>
         </div>
         <ul class="tags">
-          <li class="tag">[x] Works offline</li><li class="tag">[x] Recording never depends on AI</li><li class="tag">macOS · Windows · Linux</li><li class="tag k" id="heroVer">Latest</li>
+          <li class="tag">[x] Works offline</li><li class="tag">[x] Recording never depends on AI</li><li class="tag">Windows · Linux · CLI</li><li class="tag k" id="heroVer">Latest</li>
         </ul>
       </div>
 
@@ -101,7 +102,7 @@
           <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">recording · call</span><span class="lamp blink" style="margin-left: auto"></span></div>
           <div style="padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
             <span class="timer">37:38</span>
-            <div class="meters"><span>ME</span><div class="lvl o" data-bars="1"></div><span>OTHERS</span><div class="lvl w" data-bars="2"></div></div>
+            <div class="meters"><span>MIC</span><div class="lvl o" data-bars="1"></div><span>CALL</span><div class="lvl w" data-bars="2"></div></div>
           </div>
         </div>
         <div class="win sh-lg float2 w2">
@@ -124,7 +125,7 @@
 </section>
 
 <div class="ticker" aria-hidden="true">
-  <div class="run"><span><b>No account</b></span><span>·</span><span>No cloud</span><span>·</span><span><b>No uploads</b></span><span>·</span><span>MIT licensed</span><span>·</span><span><b>whisper.cpp</b></span><span>·</span><span>Parakeet</span><span>·</span><span><b>Ollama</b></span><span>·</span><span>macOS · Windows · Linux</span><span>·</span><span><b>No account</b></span><span>·</span><span>No cloud</span><span>·</span><span><b>No uploads</b></span><span>·</span><span>MIT licensed</span><span>·</span><span><b>whisper.cpp</b></span><span>·</span><span>Parakeet</span><span>·</span><span><b>Ollama</b></span><span>·</span><span>macOS · Windows · Linux</span><span>·</span></div>
+  <div class="run"><span><b>No account</b></span><span>·</span><span>No cloud</span><span>·</span><span><b>No uploads</b></span><span>·</span><span>MIT licensed</span><span>·</span><span><b>whisper.cpp</b></span><span>·</span><span>Parakeet</span><span>·</span><span><b>Ollama</b></span><span>·</span><span>Windows · Linux · terminal</span><span>·</span><span><b>No account</b></span><span>·</span><span>No cloud</span><span>·</span><span><b>No uploads</b></span><span>·</span><span>MIT licensed</span><span>·</span><span><b>whisper.cpp</b></span><span>·</span><span>Parakeet</span><span>·</span><span><b>Ollama</b></span><span>·</span><span>Windows · Linux · terminal</span><span>·</span></div>
 </div>
 
 <!-- ============ TOUR ============ -->
@@ -137,7 +138,7 @@
       <video id="reelVideo" preload="metadata" playsinline poster="assets/showreel-poster.jpg?v=3" src="assets/showreel.mp4?v=3" aria-label="Fifteen-second tour of Local Transcriber: record a call, transcribe it on your GPU, turn it into issues, calendar follow-ups and exports"></video>
       <!-- data-at: when each scene starts in the showreel (seconds); the last value ends phase 03 -->
       <div class="phases" id="phases" data-at="2,4.2,6.3,9">
-        <div class="phase"><span>01</span><b>Record</b><span>Mic + call, two tracks</span></div>
+        <div class="phase"><span>01</span><b>Record</b><span>Mic + call sound</span></div>
         <div class="phase"><span>02</span><b>Transcribe</b><span>On your GPU</span></div>
         <div class="phase"><span>03</span><b>Share</b><span>Issues, calendar, export</span></div>
       </div>
@@ -155,11 +156,11 @@
     <h2 class="h2" id="howH">Record first. Transcribe when you're ready.</h2>
     <p class="intro">Recording and transcription are separate on purpose. Your audio is saved the moment it's captured — AI is an optional second step that can never damage the original.</p>
     <div class="mods">
-      <article class="mod"><span class="no" aria-hidden="true">01</span><div class="txt"><h3>Record — capture both sides</h3><p>Microphone, device audio, or both at once as two separate tracks. 5-second chunks hit the disk as you talk, so a crash can't eat your meeting.</p></div>
-        <div class="vis" aria-hidden="true"><div class="meters"><span>ME</span><div class="lvl o" data-bars="1"></div><span>OTHERS</span><div class="lvl" data-bars="2"></div></div></div></article>
-      <article class="mod"><span class="no" aria-hidden="true">02</span><div class="txt"><h3>Transcribe — native, GPU-fast</h3><p>One click runs whisper.cpp or Parakeet locally, with live progress, cancel and retry. Language is auto-detected. Nothing is uploaded.</p></div>
+      <article class="mod"><span class="no" aria-hidden="true">01</span><div class="txt"><h3>Record — capture both sides</h3><p>Microphone, the computer's sound, or both mixed into one recording. A background service records natively and writes 5-second chunks as you talk — closing the window, or a crash, can't eat your meeting.</p></div>
+        <div class="vis" aria-hidden="true"><div class="meters"><span>MIC</span><div class="lvl o" data-bars="1"></div><span>CALL</span><div class="lvl" data-bars="2"></div></div></div></article>
+      <article class="mod"><span class="no" aria-hidden="true">02</span><div class="txt"><h3>Transcribe — on your machine</h3><p>One click (or <code>ltc transcribe</code>) runs whisper.cpp or Parakeet locally, with live progress, cancel and retry. Language is auto-detected, speakers can be told apart offline. Nothing is uploaded.</p></div>
         <div class="vis" aria-hidden="true"><span><span class="ts">00:04</span> Let's lock the Q3…</span><span><span class="ts">00:11</span> Offline mode is done.</span><span><span class="ts">00:19</span> Stays on-device?</span></div></article>
-      <article class="mod"><span class="no" aria-hidden="true">03</span><div class="txt"><h3>Share — summarize &amp; ship</h3><p>A local LLM writes the summary and key points. Push it to a GitLab wiki, draft follow-up events for your calendar, or export TXT, Markdown and JSON.</p></div>
+      <article class="mod"><span class="no" aria-hidden="true">03</span><div class="txt"><h3>Share — summarize &amp; ship</h3><p>A local LLM — or the Claude Code / OpenCode agent you already use — writes the summary, key points and action items. Push it to a GitLab wiki, draft follow-up events for your calendar, or export TXT, Markdown and JSON.</p></div>
         <div class="vis tags" aria-hidden="true"><span class="tag k">→ GitLab wiki</span><span class="tag">→ Calendar</span><span class="tag">→ .txt .md .json</span></div></article>
     </div>
   </div>
@@ -169,29 +170,75 @@
 <section id="features" class="sec dotted" aria-labelledby="featH">
   <div class="wrap">
     <h2 class="h2" id="featH">Everything a meeting needs.</h2>
-    <p class="intro">Nothing it doesn't. A desktop app built on Tauri and Rust — small, fast and native on every platform.</p>
+    <p class="intro">Nothing it doesn't. A Rust core that runs in the background, with a desktop app, a command line and a terminal UI on top of it.</p>
     <div class="feat">
-      <article class="win"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">two-way capture</span></div><div class="bd"><h3>Two-way capture for online calls</h3><p>Your mic and the call audio are recorded as two independent tracks, so every line is labeled Me or Others — speaker labels without diarization guesswork.</p><div class="mini" aria-hidden="true">[ME]     ▂▅▇▅▂▁
-[OTHERS] ▁▃▆▇▆▃</div></div></article>
-      <article class="win"><div class="bar hot"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">gpu</span><span class="r" style="font-weight: 800">NEW</span></div><div class="bd"><h3>One-click GPU</h3><p>Vulkan and CUDA acceleration through voxtype. Metal on Apple Silicon.</p><div class="mini" aria-hidden="true">gpu: active
+      <article class="win"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">two-way capture</span></div><div class="bd"><h3>Two-way capture for online calls</h3><p>Your mic and the call's sound, captured natively (no screen-share prompt) and mixed into one recording. Optional speaker detection runs offline and labels who said what.</p><div class="mini" aria-hidden="true">[MIC]  ▂▅▇▅▂▁
+[CALL] ▁▃▆▇▆▃ → audio.ogg</div></div></article>
+      <article class="win"><div class="bar hot"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">gpu</span><span class="r" style="font-weight: 800">NEW</span></div><div class="bd"><h3>One-click GPU</h3><p>Vulkan and CUDA acceleration through voxtype on Linux, or your own CUDA/Vulkan whisper.cpp build.</p><div class="mini" aria-hidden="true">gpu: active
 backend: vulkan</div></div></article>
-      <article class="win"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">crash-safe</span></div><div class="bd"><h3>Crash-safe by design</h3><p>Audio streams to disk in small chunks. Power cut? Reopen the app and hit Recover.</p><div class="mini" aria-hidden="true">000001.webm [x]
-000002.webm [x]
-000003.webm [x]</div></div></article>
+      <article class="win"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">crash-safe</span></div><div class="bd"><h3>Crash-safe by design</h3><p>The core service streams Opus audio to disk in 5-second chunks and keeps recording when the window closes. Power cut? What was written plays back.</p><div class="mini" aria-hidden="true">000000.ogg [x]
+000001.ogg [x]
+000002.ogg [x]</div></div></article>
       <article class="win"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">models</span></div><div class="bd"><h3>Tiered model catalog</h3><p>Models ranked S–D by accuracy. Pick, download, done.</p><div class="mini" aria-hidden="true">S  parakeet-tdt-0.6b
 A  large-v3-turbo
 B  small.en</div></div></article>
       <article class="win"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">search</span></div><div class="bd"><h3>Full-text search</h3><p>Find that one sentence across every meeting.</p><div class="mini" style="background: var(--paper)" aria-hidden="true">…lock the Q3 <mark>roadmap</mark> before Friday.</div></div></article>
-      <article class="win"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">summaries</span></div><div class="bd"><h3>Summaries from a local LLM</h3><p>Use Ollama or an OpenCode agent on your machine, or point it at any OpenAI-compatible endpoint you choose.</p><div class="mini" aria-hidden="true">SUMMARY · ollama
+      <article class="win"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">summaries</span></div><div class="bd"><h3>Summaries from a local LLM</h3><p>Use Ollama, OpenCode or Claude Code on your machine, or point it at any OpenAI-compatible endpoint you choose.</p><div class="mini" aria-hidden="true">SUMMARY · ollama
 Roadmap locked by Friday.</div></div></article>
       <article class="win"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">calendar</span></div><div class="bd"><h3>Your company calendar</h3><p>CalDAV — SOGo, Nextcloud, Zimbra, Kerio — plus Microsoft Graph and Exchange EWS. Follow-ups stay drafts until you click Approve.</p><div class="mini" aria-hidden="true">CalDAV · MS Graph · EWS
 → draft · Approve</div></div></article>
       <article class="win"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">sharing</span></div><div class="bd"><h3>Team sharing without a backend</h3><p>Publish transcripts and summaries to a GitLab wiki, issue or repository folder. Access follows project membership.</p><div class="mini" aria-hidden="true">Wiki page
 meetings/&lt;slug&gt;/
 Issue</div></div></article>
-      <article class="win"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">updates</span></div><div class="bd"><h3>Install once, stay up to date</h3><p>One click on Update &amp; restart downloads, verifies and installs — never without your click, never mid-recording.</p><div class="mini" aria-hidden="true">Update available<span id="updLine"></span>
+      <article class="win"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">updates</span></div><div class="bd"><h3>Updates on your terms</h3><p>The update check is off until you turn it on. Then one click on Update &amp; restart downloads, verifies and installs — never mid-recording.</p><div class="mini" aria-hidden="true">Update available<span id="updLine"></span>
 [x] signature verified</div></div></article>
     </div>
+  </div>
+</section>
+
+<!-- ============ TERMINAL ============ -->
+<section id="cli" class="sec" aria-labelledby="cliH">
+  <div class="wrap">
+    <h2 class="h2" id="cliH">Lives in your terminal too.</h2>
+    <p class="intro">The recording and transcription engine is a small background service (<code>ltcd</code>). The desktop app is one way to drive it; the <code>ltc</code> command line and its terminal UI are another. Same meetings, same settings — start a recording in the terminal and stop it in the app.</p>
+    <div class="srv-grid">
+      <section class="win sh-lg srv-step" aria-labelledby="cli1H">
+        <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">ltc · command line</span><span class="r">scriptable</span></div>
+        <div class="body"><h3 id="cli1H">Every action is a command</h3><p>Commands print text for you and JSON for scripts. <code>ltc --help</code> lists them all; <code>ltc --skill</code> is a manual written for coding agents.</p></div>
+        <div class="codebox">
+<pre class="code">$ ltc record start --mode dual   <span class="c"># Ctrl+C stops and saves</span>
+$ ltc ls
+$ ltc transcribe &lt;id&gt;            <span class="c"># progress; Ctrl+C cancels</span>
+$ ltc summarize &lt;id&gt;
+$ ltc export &lt;id&gt; --format md
+$ ltc search "roadmap"
+$ ltc service install            <span class="c"># start the core at login</span></pre>
+          <button class="btn btn-sm" data-copy="ltc record start --mode dual" aria-label="Copy the record command">Copy</button>
+        </div>
+      </section>
+      <section class="win sh-lg srv-step" aria-labelledby="cli2H">
+        <div class="bar hot"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">ltc tui · terminal UI</span><span class="r">NEW</span></div>
+        <div class="body"><h3 id="cli2H">The whole app, in a terminal</h3><p>Meetings with search and status filters, a recording room with level meters and the live transcript, transcripts and summaries, model downloads.</p></div>
+        <div class="codebox">
+<pre class="code"><span class="c"> local-transcript · ● REC 12:04</span>
+ All │ Not transcribed │ Transcribed
+ 14 Dec  Q3 roadmap sync     done
+ 13 Dec  Design review       —
+ 12 Dec  1:1 with Ana        done
+<span class="p"> / search · n new · Enter open · q quit</span></pre>
+        </div>
+      </section>
+    </div>
+    <section class="win sh-md block srv-first" aria-labelledby="cli3H">
+      <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">get ltc</span></div>
+      <div class="install">
+        <h3 id="cli3H">Two ways to get it</h3>
+        <ol>
+          <li><span><b>Already have the desktop app?</b> It includes the CLI: <code>local-transcribe --cli ls</code>, <code>local-transcribe tui</code> (AppImage: <code>./LocalTranscriber_*.AppImage tui</code>).</span></li>
+          <li><span><b>No desktop needed</b> (servers, terminal-only setups): the core packages — <code>ltcd</code>, <code>ltc</code>, the whisper.cpp engine and speaker detection, as <code>.tar.gz</code> / <code>.deb</code> for Linux x64 and ARM64 and a <code>.zip</code> for Windows — on <a href="https://github.com/Local-transcript/core/releases" target="_blank" rel="noopener">Local-transcript/core releases</a>.</span></li>
+        </ol>
+      </div>
+    </section>
   </div>
 </section>
 
@@ -231,7 +278,7 @@ Issue</div></div></article>
   <div class="ht" aria-hidden="true"></div>
   <div class="wrap">
     <h2 class="h2" id="privH">Private by architecture, not by promise.</h2>
-    <p class="intro">The desktop app has no account and no server to trust. Here is exactly what can leave your machine — and when.</p>
+    <p class="intro">No account and no server to trust: the core service listens on a local socket only, with no network port. Here is exactly what can leave your machine — and when.</p>
     <div class="win ptwin">
       <table class="ptbl">
         <thead><tr><th scope="col">Data</th><th scope="col">What happens</th><th scope="col">Leaves your machine?</th></tr></thead>
@@ -239,8 +286,8 @@ Issue</div></div></article>
           <tr><th scope="row">Your audio</th><td>Recorded, stored and transcribed locally.</td><td><span class="tag k">[x] Never</span></td></tr>
           <tr><th scope="row">Transcripts &amp; summaries</th><td>Local by default — with Ollama, even the AI runs on-device.</td><td><span class="tag k">[x] Stays local</span></td></tr>
           <tr><th scope="row">Analytics &amp; telemetry</th><td>None. Not anonymous, not opt-out. None.</td><td><span class="tag k">[x] None</span></td></tr>
-          <tr><th scope="row">Update check</th><td>On launch, asks GitHub if a newer version exists. Sends nothing about you. Off with one switch.</td><td><span class="tag p">Your choice</span></td></tr>
-          <tr><th scope="row">GitLab, calendar, remote LLM</th><td>Only if you turn them on, only to endpoints you configure.</td><td><span class="tag p">Your choice</span></td></tr>
+          <tr><th scope="row">Update check</th><td>Off until you turn it on. Then, on launch, asks GitHub if a newer version exists. Sends nothing about you.</td><td><span class="tag p">Your choice</span></td></tr>
+          <tr><th scope="row">GitLab, calendar, remote LLM, transcription server</th><td>Only if you turn them on, only to endpoints you configure.</td><td><span class="tag p">Your choice</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -266,7 +313,6 @@ Issue</div></div></article>
     <div class="dl-grid">
       <div class="dl-main">
         <div class="plat" role="tablist" aria-label="Platform" id="osTabs">
-          <button role="tab" id="tab-mac" data-os="mac" aria-controls="dlPanel" aria-selected="false"><b>macOS</b><span>Apple Silicon · Intel</span></button>
           <button role="tab" id="tab-win" data-os="win" aria-controls="dlPanel" aria-selected="false"><b>Windows</b><span>10 · 11 · x64 · ARM</span></button>
           <button role="tab" id="tab-linux" data-os="linux" aria-controls="dlPanel" aria-selected="false"><b>Linux</b><span>AppImage · deb · rpm</span></button>
         </div>
@@ -277,9 +323,9 @@ Issue</div></div></article>
         </section>
       </div>
       <div class="dl-side">
-        <section class="win sh-md"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">install once</span></div><div class="body">No account, no setup wizard. New versions install from inside the app in one click.</div></section>
-        <section class="win sh-md"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">transcription built in</span></div><div class="body" id="backendHint">whisper.cpp ships inside the app. The speech model downloads once, on your first transcription.</div></section>
-        <section class="win sh-md"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">verify</span></div><div class="body">Every binary lists its SHA-256. Compare with <code id="shaCmd">shasum -a 256 &lt;file&gt;</code>.</div></section>
+        <section class="win sh-md"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">install once</span></div><div class="body">No account, no setup wizard. Coming from 0.1? 0.2 has a new home, so install it once from here — your meetings are imported on first launch.</div></section>
+        <section class="win sh-md"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">transcription built in</span></div><div class="body" id="backendHint">whisper.cpp and speaker detection ship inside the app, with the <code>ltc</code> command line. The speech model downloads once (~550 MB), on your first transcription.</div></section>
+        <section class="win sh-md"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">verify</span></div><div class="body">Every binary lists its SHA-256. Compare with <code id="shaCmd">sha256sum &lt;file&gt;</code>.</div></section>
         <section class="win sh-md" id="dlCounter" hidden><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">download counter</span></div><div class="body" style="display: flex; flex-direction: column; gap: 8px"><span class="counter" id="dlCount">—</span><p>Downloads and in-app updates of all releases, as counted by GitHub Releases — the public total across every version and platform. No cookies, no IDs, no personal data. Just a number.</p></div></section>
       </div>
     </div>
@@ -289,23 +335,26 @@ Issue</div></div></article>
       <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t" id="relH">all binaries &amp; versions · live from GitHub Releases</span></div>
       <div class="filter" id="platFilter" role="group" aria-label="Filter by platform">
         <button data-f="all" aria-pressed="true">All</button>
-        <button data-f="mac" aria-pressed="false">macOS</button>
         <button data-f="win" aria-pressed="false">Windows</button>
         <button data-f="linux" aria-pressed="false">Linux</button>
+        <button data-f="mac" aria-pressed="false">macOS · 0.1 only</button>
       </div>
       <div id="releases"></div>
     </section>
 
     <!-- build from source -->
     <section class="win sh-lg block build" id="build" aria-label="Build from source">
-      <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">build.sh · Node 20+, Rust, Tauri prerequisites</span></div>
+      <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">build.sh · Rust, Node 20+, Tauri prerequisites</span></div>
       <div class="build-grid">
-<pre class="code"><span class="c"># build it yourself</span>
-$ git clone https://github.com/GrzeskoByte/local-transcript
-$ cd local-transcript
-$ npm install --ignore-scripts
-$ npm run tauri:build
-<span class="p"># installers → src-tauri/target/release/bundle/</span></pre>
+<pre class="code"><span class="c"># the core: service + CLI + terminal UI</span>
+$ git clone https://github.com/Local-transcript/core
+$ cd core &amp;&amp; cargo build --release
+<span class="p"># → target/release/ltcd, ltc</span>
+<span class="c"># the desktop app (bundles the core)</span>
+$ git clone https://github.com/Local-transcript/ui
+$ cd ui &amp;&amp; npm install --ignore-scripts
+$ scripts/build-core.sh x86_64-unknown-linux-gnu
+$ npm run tauri:build</pre>
 <pre class="code"><span class="c"># optional: bring your own GPU engine</span>
 <span class="c"># Linux — voxtype with Vulkan/CUDA</span>
 $ sudo voxtype setup gpu --enable
@@ -320,8 +369,8 @@ $ sudo voxtype setup gpu --enable
 <section id="server" class="sec" aria-labelledby="srvH">
   <div class="wrap">
     <h2 class="h2" id="srvH">Self-host it for your team.</h2>
-    <p class="intro">The server edition is the same app in the browser, served by one Docker container on a machine you control. Your organization gets accounts, single sign-on and shared transcription — and every recording stays on your server.</p>
-    <ul class="tags srv-tags"><li class="tag h">Preview release</li><li class="tag k">ghcr.io/grzeskobyte/local-transcribe</li><li class="tag">Linux amd64 · arm64</li><li class="tag">NVIDIA CUDA image</li><li class="tag">OpenID Connect SSO</li><li class="tag p">MIT · free</li></ul>
+    <p class="intro">The server edition is the 0.1 app in the browser, served by one Docker container on a machine you control. Your organization gets accounts, single sign-on and shared transcription — and every recording stays on your server.</p>
+    <ul class="tags srv-tags"><li class="tag h">Preview · 0.1 codebase</li><li class="tag k">ghcr.io/grzeskobyte/local-transcribe</li><li class="tag">Linux amd64 · arm64</li><li class="tag">NVIDIA CUDA image</li><li class="tag">OpenID Connect SSO</li><li class="tag p">MIT · free</li></ul>
 
     <div class="feat srv-feat">
       <article class="win"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">accounts</span></div><div class="bd"><h3>Invites and single sign-on</h3><p>Invite-only local accounts, plus SSO through any OpenID Connect provider — Keycloak, Authentik, Entra ID, Google. A group can grant admin rights.</p><div class="mini" aria-hidden="true">Sign in with SSO
@@ -410,8 +459,8 @@ $ docker compose --profile https up -d</pre>
       </div>
     </section>
 
-    <div class="dl-note srv-note"><span><b>[!] Preview release.</b> The server edition is new: try it on one machine first, back up the <code>lt-data</code> volume, and pin a version before your team relies on it. <b>Recording runs in the browser</b>, so system-sound capture and the desktop-only tools (local folders, Thunderbird, OpenCode, Claude Code) are not available in the server edition — use the desktop app for those.</span></div>
-    <p class="more">The full guide — HTTPS behind your own proxy, settings for each SSO provider, a Keycloak demo, backup and restore — is in <a href="https://github.com/GrzeskoByte/local-transcript/blob/server/deploy/README.md" target="_blank" rel="noopener">deploy/README.md</a> and the <a href="https://github.com/GrzeskoByte/local-transcript-landing/wiki/Server-Edition" target="_blank" rel="noopener">Server Edition docs</a>.</p>
+    <div class="dl-note srv-note"><span><b>[!] Preview release.</b> The server edition is new: try it on one machine first, back up the <code>lt-data</code> volume, and pin a version before your team relies on it. <b>Recording runs in the browser</b>, so system-sound capture and the desktop-only tools (local folders, Thunderbird, OpenCode, Claude Code) are not available in the server edition — use the desktop app for those. It is built from the 0.1 code (the <code>server</code> branch of GrzeskoByte/local-transcript), not yet from the new core; for one machine without a screen, the <a href="#cli">core packages</a> already run headless.</span></div>
+    <p class="more">The full guide — HTTPS behind your own proxy, settings for each SSO provider, a Keycloak demo, backup and restore — is in <a href="https://github.com/GrzeskoByte/local-transcript/blob/server/deploy/README.md" target="_blank" rel="noopener">deploy/README.md</a> and the <a href="https://github.com/Local-transcript/landing/wiki/Server-Edition" target="_blank" rel="noopener">Server Edition docs</a>.</p>
   </div>
 </section>
 
@@ -421,18 +470,19 @@ $ docker compose --profile https up -d</pre>
     <h2 class="h2" id="faqH">FAQ</h2>
     <div class="faq">
       <details open><summary><span class="q" aria-hidden="true">?</span>Does my audio ever get uploaded?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>No. Recording, storage and transcription all happen on your computer. The only features that send anything over the network are ones you switch on yourself — GitLab sharing, calendar sync or a remote LLM — and they send text, never audio.</p></div></details>
-      <details><summary><span class="q" aria-hidden="true">?</span>Do I need to install anything else?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>No. The transcription engine (whisper.cpp) ships inside the app. The first time you click <b>Transcribe</b>, it downloads its speech model once (about 550 MB) with a progress bar — after that everything works offline. Power users can plug in their own GPU engine (voxtype or a whisper.cpp build) and the app will use it automatically.</p></div></details>
+      <details><summary><span class="q" aria-hidden="true">?</span>Do I need to install anything else?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>No. The transcription engine (whisper.cpp), speaker detection and the <code>ltc</code> command line ship inside the app. The first time you click <b>Transcribe</b>, it downloads its speech model once (about 550 MB) with a progress bar — after that everything works offline. Power users can plug in their own GPU engine (voxtype or a whisper.cpp build) and the app will use it automatically.</p></div></details>
       <details><summary><span class="q" aria-hidden="true">?</span>Do I need an internet connection?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>Only to download the app and the speech model once. After that, recording, transcription and local summaries work fully offline. The calendar keeps each month on your device too, so it opens instantly and still shows your events offline.</p></div></details>
-      <details><summary><span class="q" aria-hidden="true">?</span>How do I update?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>You don't have to come back here. When a new version is out, a notice appears in the sidebar — click <b>Update &amp; restart</b>. The download is signature-checked before it installs, and updating is paused while you're recording or transcribing. You can also check by hand or turn off the launch check in <b>Settings → App → Updates</b>. On Linux the AppImage updates itself; <code>.deb</code> and <code>.rpm</code> installs get a Download button instead. Versions before 0.1.2 need one manual install to get the updater.</p></div></details>
+      <details><summary><span class="q" aria-hidden="true">?</span>How do I update?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>Turn on the update check in <b>Settings → App → Updates</b> (it is off by default), or check by hand there. When a new version is out, click <b>Update &amp; restart</b>; updating is paused while you're recording or transcribing. On Linux the AppImage updates itself; <code>.deb</code> and <code>.rpm</code> installs get a Download button instead. <b>Coming from 0.1.x?</b> 0.2 moved to the <a href="https://github.com/Local-transcript" target="_blank" rel="noopener">Local-transcript</a> organization, so 0.1 apps won't offer it: download it once here. Your meetings, recordings and settings are imported on first launch.</p></div></details>
       <details><summary><span class="q" aria-hidden="true">?</span>Which calendars work?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>Anything that speaks CalDAV — SOGo, Nextcloud, Zimbra, Kerio and others — plus Microsoft 365 (Graph) and on-prem Exchange (EWS). Your mail settings (IMAP/SMTP) don't carry calendars, so Settings offers shortcuts: <b>Detect from server</b> tries the usual addresses and lists your calendars, <b>Find in Thunderbird</b> reuses the calendars Thunderbird already knows (without passwords), and <b>Use SOGo address</b> fills it in from your host and username. A meeting can have several follow-up events, and each one is a draft until you approve it.</p></div></details>
       <details><summary><span class="q" aria-hidden="true">?</span>Which speech model should I use?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>Start with <code>large-v3-turbo</code> — it's the default and a great balance of speed and accuracy. For the best accuracy, <code>parakeet-tdt-0.6b-v3</code> sits at the top of the S-tier; on Linux it needs voxtype's ONNX variant. Settings ranks every model so the choice is obvious.</p></div></details>
-      <details><summary><span class="q" aria-hidden="true">?</span>Can it record Zoom, Meet or Teams calls?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>Yes — choose <b>Mic + Device</b> and share the call's tab or window when asked. Your voice and the call are saved as separate tracks. Device-audio availability depends on your OS, and headphones are recommended so the mic doesn't pick up the speakers.</p></div></details>
+      <details><summary><span class="q" aria-hidden="true">?</span>Can it record Zoom, Meet or Teams calls?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>Yes — choose <b>Mic + Device</b>. The app records the computer's sound directly (Windows loopback, the PulseAudio/PipeWire output monitor on Linux), with no screen-sharing prompt, and mixes it with your mic into one recording. Wear headphones so the mic doesn't pick up the speakers. Turn on speaker detection to label who said what.</p></div></details>
       <details><summary><span class="q" aria-hidden="true">?</span>What happens if transcription fails?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>Nothing bad. The recording is the source of truth and is never modified by transcription. You'll see "Your original recording is still safe." and a Retry button.</p></div></details>
-      <details><summary><span class="q" aria-hidden="true">?</span>macOS says the app can't be opened — what now?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>Early builds may not be notarized yet. Right-click the app in Applications and choose <b>Open</b>, or run <code>xattr -dr com.apple.quarantine "/Applications/Local Transcribe.app"</code>.</p></div></details>
+      <details><summary><span class="q" aria-hidden="true">?</span>Is there a macOS version?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>Not right now. 0.2 ships for Windows and Linux only; the last macOS build is 0.1.28, listed under <a href="#releases-all">all versions</a> (it won't get updates). The macOS code is kept, so it can come back.</p></div></details>
+      <details><summary><span class="q" aria-hidden="true">?</span>Can I use it without the window — over SSH, on a server, in scripts?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>Yes. Everything runs in a background service, and <code>ltc</code> drives it: <code>ltc record start</code>, <code>ltc transcribe &lt;id&gt;</code>, <code>ltc export</code>, or <code>ltc tui</code> for the interactive version. The desktop app includes it (<code>local-transcribe --cli …</code>); the <a href="https://github.com/Local-transcript/core/releases" target="_blank" rel="noopener">core packages</a> install it without a desktop. See <a href="#cli">Terminal</a>.</p></div></details>
       <details><summary><span class="q" aria-hidden="true">?</span>Can my company host it on its own server?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>Yes. The <a href="#server">server edition</a> runs the same app in the browser from one Docker container (<code>ghcr.io/grzeskobyte/local-transcribe</code>), with invite-only accounts, optional single sign-on through OpenID Connect, private storage for each user and one shared transcription engine — CPU or NVIDIA GPU. Recordings and transcripts stay on your server. It is a preview release for now: test it before your team depends on it, and pin a version for production.</p></div></details>
       <details><summary><span class="q" aria-hidden="true">?</span>Is it really free?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>Yes. Local Transcriber is open source under the MIT license. No tiers, no trial, no account.</p></div></details>
     </div>
-    <p class="more">More questions? The <a href="https://github.com/GrzeskoByte/local-transcript-landing/wiki" target="_blank" rel="noopener">documentation</a> has a full user manual — installation, recording, transcription, integrations and troubleshooting, with screenshots.</p>
+    <p class="more">More questions? The <a href="https://github.com/Local-transcript/landing/wiki" target="_blank" rel="noopener">documentation</a> has a full user manual — installation, recording, transcription, integrations and troubleshooting, with screenshots.</p>
   </div>
 </section>
 
@@ -451,8 +501,8 @@ $ docker compose --profile https up -d</pre>
 <!-- ============ FOOTER ============ -->
 <footer class="foot">
   <div class="wrap">
-    <span><span class="mark">[x]</span> Copyright © 2026 GrzeskoByte · <a href="https://github.com/GrzeskoByte/local-transcript/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></span>
-    <span class="links"><a href="#download">Download</a><a href="https://github.com/GrzeskoByte/local-transcript/releases" target="_blank" rel="noopener">Releases</a><a href="https://github.com/GrzeskoByte/local-transcript-landing/wiki" target="_blank" rel="noopener">Docs</a><a href="https://github.com/GrzeskoByte/local-transcript" target="_blank" rel="noopener">Source</a><a href="/privacy">Privacy</a><a href="/legal">Legal notice</a></span>
+    <span><span class="mark">[x]</span> Copyright © 2026 GrzeskoByte · <a href="https://github.com/Local-transcript/ui/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></span>
+    <span class="links"><a href="#download">Download</a><a href="https://github.com/Local-transcript/ui/releases" target="_blank" rel="noopener">Releases</a><a href="https://github.com/Local-transcript/landing/wiki" target="_blank" rel="noopener">Docs</a><a href="https://github.com/Local-transcript" target="_blank" rel="noopener">Source</a><a href="/privacy">Privacy</a><a href="/legal">Legal notice</a></span>
   </div>
   <div class="wrap maker">
     <span>Made by <a href="https://sierock.com/" target="_blank" rel="noopener">Grzegorz Sierocki</a></span>

@@ -4,7 +4,7 @@
 
 | Problem | Fix |
 | --- | --- |
-| **macOS: "app can't be opened"** | Early builds aren't notarized. Go to **System Settings → Privacy & Security → Open Anyway**, or right-click → **Open**, or run `xattr -dr com.apple.quarantine "/Applications/Local Transcribe.app"`. |
+| **macOS (0.1.x only): "app can't be opened"** | Early builds aren't notarized. Go to **System Settings → Privacy & Security → Open Anyway**, or right-click → **Open**, or run `xattr -dr com.apple.quarantine "/Applications/Local Transcribe.app"`. |
 | **Windows SmartScreen warning** | **More info → Run anyway**. Builds aren't code-signed yet. |
 | **Linux: app won't start** | Install `webkit2gtk-4.1` (e.g. `sudo apt install libwebkit2gtk-4.1-0`). For an AppImage, check that it's executable (`chmod +x`). |
 | **The website shows "Couldn't reach GitHub"** | GitHub is unreachable or rate-limited (60 requests/hour per IP). Use the **Open GitHub Releases** link. See below. |
@@ -48,4 +48,4 @@
 | **"Your meetings list could not be loaded."** | **Start with a fresh database**. The old one is moved to a backup folder, not deleted. Finished meetings are also in `Documents/Local Transcribe/`. |
 | **Where are my files?** | `~/Documents/Local Transcribe/<title-id>/`. Use **Settings → App → Local files → Open folder**. |
 
-Still stuck? [Open an issue in the app repository](https://github.com/GrzeskoByte/local-transcript/issues).
+Still stuck? [Open an issue in the app repository](https://github.com/Local-transcript/ui/issues).

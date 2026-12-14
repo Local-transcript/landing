@@ -1,6 +1,6 @@
 # Contributing to the Wiki
 
-The source of this wiki lives in the **`wiki/` folder** of the [website repository](https://github.com/GrzeskoByte/local-transcript-landing). That way, changes are reviewed in pull requests like any other change.
+The source of this wiki lives in the **`wiki/` folder** of the [website repository](https://github.com/Local-transcript/landing). That way, changes are reviewed in pull requests like any other change.
 
 ```
 wiki/
@@ -19,7 +19,7 @@ The workflow `.github/workflows/wiki-sync.yml` copies `wiki/` into the GitHub wi
 To publish by hand instead:
 
 ```sh
-git clone https://github.com/GrzeskoByte/local-transcript-landing.wiki.git
+git clone https://github.com/Local-transcript/landing.wiki.git
 rsync -a --delete --exclude .git wiki/ local-transcript-landing.wiki/
 cd local-transcript-landing.wiki && git add -A && git commit -m "Update wiki" && git push
 ```

@@ -50,8 +50,8 @@ A table of exactly what can leave the user's computer, and when, plus "0 account
 ![Download section](images/landing-download-full.png)
 
 - **Release row**: newest version and release date. The lamp turns grey while loading or when offline.
-- **Platform tabs**: **macOS / Windows / Linux**. Your platform is tagged **you**. Use the arrow keys to move between tabs.
-- **Lead strip**: what we detected ("We think you're on a Mac with Apple Silicon") and the big download button for the recommended file (picked by OS and CPU).
+- **Platform tabs**: **Windows / Linux** (Mac visitors get a note: macOS is not supported since 0.2, the last 0.1 build is in the history). Your platform is tagged **you**. Use the arrow keys to move between tabs.
+- **Lead strip**: what we detected ("We think you're on Linux") and the big download button for the recommended file (picked by OS and CPU).
 - **File rows**: every file for that platform in the newest version, with package, architecture, size, **Download** and **Copy SHA-256**.
 - **Install**: numbered steps for the recommended file. Commands have a **Copy** button.
 - **Side windows**: *install once*, *transcription built in*, *verify* (the right checksum command for the selected OS) and the download counter.
@@ -59,9 +59,9 @@ A table of exactly what can leave the user's computer, and when, plus "0 account
 
 Per-platform views:
 
-| macOS | Windows | Linux |
-| --- | --- | --- |
-| ![](images/landing-download-mac.png) | ![](images/landing-download-win.png) | ![](images/landing-download-linux.png) |
+| Windows | Linux |
+| --- | --- |
+| ![](images/landing-download-win.png) | ![](images/landing-download-linux.png) |
 
 ### Download counter
 

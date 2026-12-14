@@ -30,4 +30,4 @@ Nothing bad. The recording is never changed by transcription. You'll see *"Your 
 Yes. It's open source under the MIT license. No tiers, no trial, no account.
 
 **Can I use it on my phone?**
-No. Local Transcriber is a desktop app for macOS, Windows and Linux. The website works on phones, so you can read about the app and find the download link there.
+No. Local Transcriber is a desktop app for Windows and Linux (macOS is not supported for now). The website works on phones, so you can read about the app and find the download link there.

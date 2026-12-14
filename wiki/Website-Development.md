@@ -34,7 +34,7 @@ page load
  ├─ paint loading state (version "Latest", "Checking GitHub…")
  ├─ detect OS (userAgent / platform) and CPU arch
  │    (userAgentData high-entropy hints; WebGL renderer for Intel Macs)
- └─ fetch api.github.com/repos/GrzeskoByte/local-transcript/releases?per_page=100  (8 s timeout)
+ └─ fetch api.github.com/repos/{Local-transcript/ui,GrzeskoByte/local-transcript}/releases?per_page=100  (8 s timeout, merged)
        ├─ ok   → parseReleases() → state.source = 'live'
        └─ fail → state.source = 'offline' (fallback links to GitHub Releases)
      → renderStatus() renderPlatform() renderHistory() renderCounter()

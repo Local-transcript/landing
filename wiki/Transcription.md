@@ -56,7 +56,7 @@ Settings → Models → **Spoken language** sets the default (auto-detect or a f
 
 | Platform | How it works |
 | --- | --- |
-| **macOS** | Metal acceleration is built into whisper.cpp. Nothing to do. |
+| **macOS** | Not supported since 0.2 (0.1.x had Metal acceleration built in). |
 | **Linux** | Settings → Models → **GPU acceleration** has a one-click **Enable** button for voxtype (Vulkan/CUDA). It may ask for your password (polkit / sudo). Or run `sudo voxtype setup gpu --enable`. |
 | **Windows** | Use a CUDA/Vulkan build of whisper.cpp and point the app at it: `setx WHISPER_CLI_PATH C:\whisper\whisper-cli.exe`. The GPU card is hidden on Windows. |
 

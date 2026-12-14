@@ -12,7 +12,7 @@ Every page loads `/_vercel/insights/script.js`; `index.html` also loads `/_verce
 
 | Property | Values |
 | --- | --- |
-| `file` | The asset name (e.g. `LocalTranscriber_1.2.0_macos_arm64.dmg`), or `GitHub Releases page` for fallback links |
+| `file` | The asset name (e.g. `LocalTranscriber_0.2.0_linux_amd64.AppImage`), or `GitHub Releases page` for fallback links |
 | `from` | `hero`, `recommended`, `file-list`, `release-history`, `footer-cta`, `fallback`, `other` |
 
 Find it in Vercel under **Analytics → Events**. Custom events need a Vercel **Pro** (or Enterprise) plan. On Hobby, the call is silently dropped. Middle-clicks are counted too.
@@ -22,7 +22,7 @@ Find it in Vercel under **Analytics → Events**. Custom events need a Vercel **
 Not every download goes through the website: people link to GitHub directly, and the in-app updater downloads from GitHub too. GitHub's per-file `download_count` covers them all:
 
 ```sh
-curl -s 'https://api.github.com/repos/GrzeskoByte/local-transcript/releases?per_page=100' \
+for r in Local-transcript/ui GrzeskoByte/local-transcript; do curl -s "https://api.github.com/repos/$r/releases?per_page=100"; done \
   | jq -r '.[] | .assets[] | "\(.download_count)\t\(.name)"' | sort -rn
 ```
 

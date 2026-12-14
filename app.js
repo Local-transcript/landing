@@ -104,10 +104,14 @@
   /* =========================================================
      Downloads — always the newest GitHub Release, read live
      ========================================================= */
-  const REPO = 'GrzeskoByte/local-transcript';
+  // The desktop app lives in the Local-transcript organization since 0.2.0;
+  // 0.1.x (and the last macOS builds) stay in the original repository.
+  const REPO = 'Local-transcript/ui';
+  const REPOS = [REPO, 'GrzeskoByte/local-transcript'];
   const RELEASES_URL = `https://github.com/${REPO}/releases`;
+  const OLD_RELEASES_URL = `https://github.com/${REPOS[1]}/releases`;
   const OS_META = {
-    mac: { name: 'macOS', req: 'macOS 12 Monterey or later' },
+    mac: { name: 'macOS', req: 'not supported since 0.2.0' },
     win: { name: 'Windows', req: 'Windows 10 or 11 · WebView2 (preinstalled)' },
     linux: { name: 'Linux', req: 'x86_64 or ARM64 · webkit2gtk-4.1' },
   };
@@ -137,7 +141,8 @@
       const m = /^v?(\d+\.\d+\.\d+)(?:-(windows|macos|ubuntu))?$/.exec(r.tag_name);
       if (!m) continue;
       const version = m[1];
-      const entry = byVersion.get(version) ?? { version, date: null, prerelease: false, notes: [], assets: [], updates: 0 };
+      if (byVersion.get(version)?.repo && byVersion.get(version).repo !== r.repo) continue; // first repo wins
+      const entry = byVersion.get(version) ?? { repo: r.repo, version, date: null, prerelease: false, notes: [], assets: [], updates: 0 };
       if (!entry.date || r.published_at > entry.date) entry.date = r.published_at;
       entry.prerelease = entry.prerelease || r.prerelease;
       entry.notes.push({ label: { windows: 'Windows', macos: 'macOS', ubuntu: 'Ubuntu' }[m[2]] ?? 'All platforms', url: r.html_url });
@@ -157,9 +162,12 @@
   async function loadReleases() {
     const ctl = new AbortController(); const to = setTimeout(() => ctl.abort(), 8000);
     try {
-      const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=100`, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-cache', signal: ctl.signal });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return parseReleases(await res.json());
+      const lists = await Promise.all(REPOS.map(async (repo) => {
+        const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-cache', signal: ctl.signal });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return (await res.json()).map((r) => ({ ...r, repo }));
+      }));
+      return parseReleases(lists.flat());
     } finally { clearTimeout(to); }
   }
 
@@ -169,6 +177,8 @@
   let userOS = /Mac|iPhone|iPad/.test(navigator.platform || ua) || /Mac OS X/.test(ua) ? 'mac' : /Win/.test(navigator.platform || ua) ? 'win' : /Linux|X11|CrOS/.test(ua) && !/Android/.test(ua) ? 'linux' : 'mac';
   let userArch = /aarch64|arm64/i.test(ua) ? 'arm64' : userOS === 'mac' ? 'arm64' : 'x64';
   if (userOS === 'mac' && !isPhone) { try { const gl = document.createElement('canvas').getContext('webgl'); const dbg = gl && gl.getExtension('WEBGL_debug_renderer_info'); const r = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : ''; if (/Intel/i.test(r)) userArch = 'x64'; } catch { /* keep default */ } }
+  const onMac = userOS === 'mac';
+  if (onMac) userOS = 'linux'; // no macOS builds since 0.2.0: show Linux, explain below
   const archReady = navigator.userAgentData?.getHighEntropyValues?.(['architecture', 'bitness']).then((v) => { if (v.architecture === 'arm') userArch = 'arm64'; else if (v.architecture === 'x86') userArch = 'x64'; }).catch(() => {}) ?? Promise.resolve();
 
   const fmtSize = (b) => (b == null ? '' : b > 1e6 ? (b / 1048576).toFixed(1) + ' MB' : (b / 1024).toFixed(0) + ' KB');
@@ -200,8 +210,7 @@
 
   function leadText(os, a) {
     const name = OS_META[os].name;
-    if (os !== userOS || isPhone) return `Every ${name} build.`;
-    if (os === 'mac') return `We think you're on a Mac with ${userArch === 'x64' ? 'an Intel chip' : 'Apple Silicon'}.`;
+    if (os !== userOS || isPhone || onMac) return `Every ${name} build.`;
     if (os === 'win') return `We think you're on Windows${a && a.arch === 'arm64' ? ' on ARM' : ''}. WebView2 is already included.`;
     return 'We think you\'re on Linux. The AppImage updates itself; deb and rpm get a download button.';
   }
@@ -210,7 +219,7 @@
     const os = state.os; const meta = OS_META[os]; const rel = latestFor(os);
     $$('#osTabs [role=tab]').forEach((t) => {
       const on = t.dataset.os === os; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
-      if (t.dataset.os === userOS && !isPhone && !$('.you', t)) $('b', t).insertAdjacentHTML('beforeend', '<i class="you">you</i>');
+      if (t.dataset.os === userOS && !isPhone && !onMac && !$('.you', t)) $('b', t).insertAdjacentHTML('beforeend', '<i class="you">you</i>');
     });
     const steps = $('#installSteps');
     if (!rel) {
@@ -236,8 +245,7 @@
     const s = a ? (INSTALL[a.kind] || (() => []))(a) : [];
     steps.hidden = !s.length;
     steps.innerHTML = `<h3>Install</h3><ol>${s.map((x) => `<li><div>${typeof x === 'string' ? x : `${x.note ? esc(x.note) : ''}${cmdBlock(x.code)}`}</div></li>`).join('')}</ol>`;
-    $('#shaCmd').textContent = os === 'win' ? 'certutil -hashfile <file> SHA256' : os === 'mac' ? 'shasum -a 256 <file>' : 'sha256sum <file>';
-    $('#backendHint').textContent = os === 'mac' ? 'whisper.cpp ships inside the app, GPU-accelerated with Metal. The speech model downloads once, on your first transcription.' : 'whisper.cpp ships inside the app. The speech model downloads once (~550 MB), on your first transcription.';
+    $('#shaCmd').textContent = os === 'win' ? 'certutil -hashfile <file> SHA256' : 'sha256sum <file>';
   }
 
   // Public total from GitHub's per-file download_count, summed over every
@@ -260,7 +268,7 @@
     }
     const top = latest();
     $('#releases').innerHTML = state.rels.map((r) => {
-      const assets = r.assets.filter((a) => f === 'all' || a.os === f).sort((a, b) => 'mac win linux'.indexOf(a.os) - 'mac win linux'.indexOf(b.os));
+      const assets = r.assets.filter((a) => f === 'all' || a.os === f).sort((a, b) => 'win linux mac'.indexOf(a.os) - 'win linux mac'.indexOf(b.os));
       return `<details class="release" ${r === top ? 'open' : ''}>
         <summary><span class="v">v${esc(r.version)}</span>${r === top ? '<span class="tag h">Latest</span>' : ''}${r.prerelease ? '<span class="tag">Pre-release</span>' : ''}<span class="date">${fmtDate(r.date)}</span><span>${assets.length} binaries</span></summary>
         <div class="matrix-wrap"><table class="matrix"><thead><tr><th>Platform</th><th>Package</th><th>Arch</th><th>File</th><th>Size</th><th><span class="sr-only">Download</span></th></tr></thead><tbody>
@@ -286,13 +294,22 @@
     if (state.source === 'offline') {
       note.hidden = false;
       note.innerHTML = `<b>[!]</b><span>Couldn't reach GitHub for live release data. <a href="${RELEASES_URL}" target="_blank" rel="noopener">Open GitHub Releases</a> for the newest build.</span>`;
+    } else if (note.dataset.mac) {
+      note.hidden = false;
+      const mac = state.rels.find((r) => r.assets.some((a) => a.os === 'mac'));
+      note.innerHTML = `<b>[!]</b><span>On a Mac? macOS isn't supported right now — there are no macOS builds of 0.2. ${mac ? `The last one is <b>v${esc(mac.version)}</b>, under <a href="#releases-all">all versions</a> below (it won't get updates).` : ''}</span>`;
     } else note.hidden = true;
     if (isPhone) return; // keep "Download for free" → #download, where the phone note explains
     const r = latestFor(userOS); const a = r && pick(r.assets, userOS);
+    if (onMac) return; // keep → #download, where the macOS note explains
     const label = `Download for ${OS_META[userOS].name}`;
     $('#heroDlText').textContent = label; $('#finalDlText').textContent = label;
     const href = a ? a.url : state.source === 'loading' ? '#download' : RELEASES_URL;
     $('#heroDl').href = href; $('#finalDl').href = href;
+  }
+
+  if (onMac && !isPhone) {
+    $('#dlNote').dataset.mac = '1';
   }
 
   // On a phone there is nothing to install here: say so, and offer to send the link on.
@@ -307,8 +324,8 @@
 
   $$('#osTabs [role=tab]').forEach((t) => t.addEventListener('click', () => { state.os = t.dataset.os; renderPlatform(); }));
   $('#osTabs').addEventListener('keydown', (e) => {
-    const order = ['mac', 'win', 'linux']; const i = order.indexOf(state.os);
-    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { state.os = order[(i + (e.key === 'ArrowRight' ? 1 : 2)) % 3]; renderPlatform(); $(`#tab-${state.os}`).focus(); e.preventDefault(); }
+    const order = ['win', 'linux']; const i = order.indexOf(state.os);
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { state.os = order[(i + 1) % 2]; renderPlatform(); $(`#tab-${state.os}`).focus(); e.preventDefault(); }
   });
   $$('#platFilter button').forEach((b) => b.addEventListener('click', () => { state.filter = b.dataset.f; $$('#platFilter button').forEach((x) => x.setAttribute('aria-pressed', x === b)); renderHistory(); }));
 
@@ -322,7 +339,7 @@
     if (e.type === 'auxclick' && e.button !== 1) return;
     const link = e.target.closest?.('a[href]'); if (!link) return;
     const href = link.href;
-    const file = href.includes(`/${REPO}/releases/download/`) ? decodeURIComponent(href.split('/').pop()) : href.startsWith(RELEASES_URL) ? 'GitHub Releases page' : null;
+    const file = REPOS.some((repo) => href.includes(`/${repo}/releases/download/`)) ? decodeURIComponent(href.split('/').pop()) : href.startsWith(RELEASES_URL) || href.startsWith(OLD_RELEASES_URL) ? 'GitHub Releases page' : null;
     if (!file) return;
     const box = link.closest(Object.keys(DL_FROM).map((id) => '#' + id).join(','));
     window.va?.('event', { name: 'Download', data: { file, from: box ? DL_FROM[box.id] : 'other' } });

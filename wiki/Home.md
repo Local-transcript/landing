@@ -2,22 +2,22 @@
 
 ![Local Transcriber landing page](images/landing-hero.png)
 
-**Local Transcriber** is a free, open-source (MIT) desktop app for macOS, Windows and Linux. It records your meetings, transcribes them **on your own computer** with whisper.cpp or Parakeet, and can summarize them with a local AI. Your audio never leaves your machine. You don't need an account, and nothing goes to the cloud.
+**Local Transcriber** is a free, open-source (MIT) desktop app for Windows and Linux, with a command line and terminal UI (`ltc`). It records your meetings, transcribes them **on your own computer** with whisper.cpp or Parakeet, and can summarize them with a local AI. Your audio never leaves your machine. You don't need an account, and nothing goes to the cloud.
 
 This wiki covers two things:
 
 | | Who it's for | Start here |
 | --- | --- | --- |
 | 📘 **User manual** | Anyone using the desktop app | [[Installation]] → [[Getting Started]] |
-| 🌐 **Website guide** | Visitors and maintainers of the landing page ([transcript.sierock.com](https://transcript.sierock.com), source in [this repository](https://github.com/GrzeskoByte/local-transcript-landing)) | [[Website Tour]] → [[Website Development]] |
+| 🌐 **Website guide** | Visitors and maintainers of the landing page ([transcript.sierock.com](https://transcript.sierock.com), source in [this repository](https://github.com/Local-transcript/landing)) | [[Website Tour]] → [[Website Development]] |
 
-The app's source code lives in [GrzeskoByte/local-transcript](https://github.com/GrzeskoByte/local-transcript). This repository holds only the static download/landing site.
+The source lives in the [Local-transcript](https://github.com/Local-transcript) organization: [`core`](https://github.com/Local-transcript/core) (the background service `ltcd`, the `ltc` CLI and terminal UI) and [`ui`](https://github.com/Local-transcript/ui) (the desktop app). This repository holds only the static download/landing site. macOS is not supported for now (last build: 0.1.28).
 
 ---
 
 ## User manual
 
-1. [[Installation]]: download the right installer and install it on macOS, Windows or Linux
+1. [[Installation]]: download the right installer and install it on Windows or Linux
 2. [[Getting Started]]: first launch, the main window, setting up transcription
 3. [[Recording a Meeting]]: recording modes, agenda, pause/stop, crash recovery, importing files
 4. [[Transcription]]: speech models, languages, GPU, live transcription

@@ -11,7 +11,7 @@ The app connects to the network **only when you do something that needs it**:
 | What | When | Where |
 | --- | --- | --- |
 | Speech model download | You click **Download** / **Set up transcription** | Hugging Face (`ggerganov/whisper.cpp`) |
-| Update check | You click **Check for updates**, or you turned on the launch check | GitHub Releases |
+| Update check | You click **Check for updates**, or you turned on the launch check (off by default) | GitHub Releases |
 | GitLab sharing | You click **Upload**, **Test connection** or create issues | Your GitLab server |
 | Company calendar | You open Calendar, test, detect or approve an event | Your calendar server |
 | LLM summary | You click **Summarize**. Ollama stays local; API / Open WebUI / OpenCode / Claude Code send the **transcript text** to that provider. | The endpoint you configured |
