@@ -41,7 +41,7 @@ Open the website and scroll to **Download** (or click **Download for <your OS>**
 | Windows | `LocalTranscriber_<ver>_windows_arm64-setup.exe` | ARM laptops (Snapdragon) |
 | Windows | `LocalTranscriber_<ver>_windows_x64.msi` | Managed / Intune / silent installs |
 | Linux | `…_linux_amd64.deb` / `…_linux_arm64.deb` | Debian, Ubuntu, Mint |
-| Linux | `…_linux_amd64.AppImage` / `…_linux_arm64.AppImage` | Any distro; updates itself |
+| Linux | `…_linux_amd64.AppImage` / `…_linux_arm64.AppImage` | Any distro |
 | Linux | `…_linux_amd64.rpm` / `…_linux_arm64.rpm` | Fedora, RHEL, openSUSE |
 
 > If the site can't reach GitHub, the buttons send you to the GitHub Releases page instead. Download from there.

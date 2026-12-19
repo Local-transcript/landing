@@ -50,7 +50,7 @@ LLM provider (Ollama, OpenAI-compatible, Open WebUI, OpenCode, Claude Code, Cust
 
 | Section | What it does |
 | --- | --- |
-| **Updates** | **Check for updates**, plus a switch: *Check for updates when the app starts (contacts GitHub only)*. See [[Updates]]. In the browser preview it only says *"Updates are installed from the desktop app."* |
+| **Updates** | Automatic updates are off for now: the card says how to update and has an **Open the download page** button. See [[Updates]]. |
 | **Local files** | *Save recordings and transcripts to disk automatically* copies each finished meeting to `<Documents>/Local Transcribe/<title-id>/`. **Open folder** opens it. |
 
 > Settings screenshots were taken in the browser preview of the app. The desktop app shows the same tabs, plus engine, GPU and update details.

@@ -19,7 +19,7 @@ Find it in Vercel under **Analytics → Events**. Custom events need a Vercel **
 
 ## GitHub download counts (complete total)
 
-Not every download goes through the website: people link to GitHub directly, and the in-app updater downloads from GitHub too. GitHub's per-file `download_count` covers them all:
+Not every download goes through the website: people link to GitHub directly, and the install scripts download from GitHub too. GitHub's per-file `download_count` covers them all:
 
 ```sh
 for r in Local-transcript/ui GrzeskoByte/local-transcript; do curl -s "https://api.github.com/repos/$r/releases?per_page=100"; done \
@@ -30,6 +30,6 @@ for r in Local-transcript/ui GrzeskoByte/local-transcript; do curl -s "https://a
 
 ![Download counter](images/landing-download-counter.png)
 
-This adds up `download_count` for every **installer** (`.exe`, `.msi`, `.AppImage`, `.deb`, `.rpm`) in every Windows and Linux release. So it counts installs **and** in-app updates on every platform: Windows and the AppImage update by re-downloading the installer itself. macOS releases are not counted (macOS is not supported). GitHub keeps one count per file, so installs and updates can't be told apart. Update checks (`latest.json`) and signatures (`.sig`) are left out. The counter is hidden when GitHub can't be reached.
+This adds up `download_count` for every **installer** (`.exe`, `.msi`, `.AppImage`, `.deb`, `.rpm`) in every Windows and Linux release. macOS releases are not counted (macOS is not supported). Signatures (`.sig`) are left out. The counter is hidden when GitHub can't be reached.
 
 Neither source sets cookies or stores anything on the visitor's device.

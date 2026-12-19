@@ -202,7 +202,7 @@
     const name = OS_META[os].name;
     if (os !== userOS || isPhone || onMac) return `Every ${name} build.`;
     if (os === 'win') return `We think you're on Windows${a && a.arch === 'arm64' ? ' on ARM' : ''}. WebView2 is already included.`;
-    return 'We think you\'re on Linux. The AppImage updates itself; deb and rpm get a download button.';
+    return 'We think you\'re on Linux. The AppImage runs on any distro; deb and rpm install system-wide.';
   }
 
   function renderPlatform() {
@@ -243,9 +243,7 @@
   }
 
   // Public total from GitHub's per-file download_count, summed over every
-  // installer of every release plus in-app updates. Windows and the AppImage
-  // update by re-downloading the installer itself.
-  // Update checks (latest.json) and signatures (.sig) are not counted.
+  // installer of every release. Signatures (.sig) are not counted.
   function renderCounter() {
     const box = $('#dlCounter'); if (!box) return;
     if (!state.rels.length) { box.hidden = true; return; }
@@ -282,7 +280,6 @@
     if (rel) {
       text('#relVer', 'Latest · v' + rel.version); text('#heroVer', 'v' + rel.version);
       text('#relDate', (rel.date ? `Released ${fmtDate(rel.date)} · ` : '') + 'read live from GitHub Releases.');
-      const prev = stable()[1]; text('#updLine', prev ? `\nv${prev.version} → v${rel.version}` : '');
     } else {
       text('#relVer', 'Latest');
       text('#relDate', state.source === 'loading' ? 'Checking GitHub…' : 'On GitHub Releases');
@@ -330,7 +327,7 @@
   // Count download clicks as a Vercel Web Analytics custom event (cookieless,
   // same as page views). Only the file name and which button was used are sent —
   // nothing about the visitor. Downloads made outside this site (straight from
-  // GitHub, the in-app updater) are counted by GitHub's per-file download_count;
+  // GitHub, the install scripts) are counted by GitHub's per-file download_count;
   // see README.md › Analytics.
   const DL_FROM = { heroDl: 'hero', finalDl: 'footer-cta', primaryDl: 'recommended', binTable: 'file-list', releases: 'release-history', dlNote: 'fallback' };
   function trackDownload(e) {

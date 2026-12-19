@@ -27,7 +27,7 @@ The source lives in the [Local-transcript](https://github.com/Local-transcript) 
 8. [[Calendar Integration]]: CalDAV, Microsoft 365, Exchange; follow-up events
 9. [[GitLab Sharing]]: publish transcripts and summaries to a wiki, issue or repository
 10. [[Settings]]: a reference for every Settings tab
-11. [[Updates]]: in-app updates and the update check
+11. [[Updates]]: how to update (by hand for now)
 12. [[Keyboard Shortcuts]]
 13. [[Privacy]]: exactly what can leave your computer, and when
 14. [[Troubleshooting]]

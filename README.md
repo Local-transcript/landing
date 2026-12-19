@@ -69,7 +69,7 @@ Two sources, because not every download goes through this site:
   `other`). See it under **Analytics → Events** in Vercel. Custom events need a
   Vercel Pro (or Enterprise) plan; on Hobby the call is silently dropped.
 - **Every download, from any source** (this site, someone linking GitHub
-  directly, the in-app updater) — GitHub's per-file `download_count`, which is
+  directly, the install scripts) — GitHub's per-file `download_count`, which is
   the complete total:
 
       for r in Local-transcript/ui GrzeskoByte/local-transcript; do
@@ -78,9 +78,7 @@ Two sources, because not every download goes through this site:
 
   The **Download counter** in the download section shows this live: the sum of
   `download_count` over every installer (`.exe`, `.msi`, `.AppImage`,
-  `.deb`, `.rpm`) of every Windows and Linux release, so it counts installs **and** in-app updates on every
-  platform (Windows and the AppImage update by re-downloading the installer
-  itself). Update checks (`latest.json`) and signatures (`.sig`) are left out.
+  `.deb`, `.rpm`) of every Windows and Linux release. Signatures (`.sig`) are left out.
   It is hidden if GitHub can't be reached.
 
 Neither adds cookies or device storage, and both are disclosed in `privacy.html`

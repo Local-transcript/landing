@@ -12,7 +12,7 @@ No. whisper.cpp ships inside the app. The first time you transcribe, it download
 Only to download the app and the speech model once. After that, recording, transcription and local summaries work fully offline. The calendar keeps each month on your device too.
 
 **How do I update?**
-From inside the app: **Update & restart**. See [[Updates]].
+Install the new version over the old one: run the one-line install again, or download it from the website. Automatic updates are off for now. See [[Updates]].
 
 **Which calendars work?**
 CalDAV (SOGo, Nextcloud, Zimbra, Kerio…), Microsoft 365 (Graph) and on-premises Exchange (EWS). See [[Calendar Integration]].

@@ -1,25 +1,18 @@
 # Updates
 
-You install Local Transcriber once. After that, new versions install from inside the app.
+**Automatic updates are off for now.** The app never checks for a new version on its own, and there is no "Update available" notice. You update by installing the new version over the old one. Your meetings, recordings and settings are kept.
 
-## How it works
+## How to update
 
-1. The app asks GitHub whether a newer version exists. It does this when you click **Check for updates** in **Settings → App → Updates**, and on every launch if you turn on *Check for updates when the app starts* (off by default). It sends nothing about you.
-2. When an update is available, a notice appears in the sidebar.
-3. Click **Update & restart**. The app downloads the update, **verifies its signature**, installs it and restarts.
+- **One-line install, again.** It always fetches the newest release:
+  - Linux: `curl -fsSL https://transcript.sierock.com/install.sh | sh` (add `-s -- --deb` or `--rpm` if that's how you installed it)
+  - Windows (PowerShell): `irm https://transcript.sierock.com/install.ps1 | iex`
+- **Or download it** from the [website](https://transcript.sierock.com/#download) or [GitHub Releases](https://github.com/Local-transcript/ui/releases) and install it the same way as before (see [[Installation]]).
 
-Updates never install without your click. **Installing is paused while you're recording or transcribing.**
+**Settings → App → Updates** says the same and has an **Open the download page** button.
 
-## Platform notes
+**0.1.x → 0.2:** 0.2 moved to a new repository ([Local-transcript/ui](https://github.com/Local-transcript/ui)), so 0.1 apps don't see it. Install 0.2 once; your meetings, recordings and settings are imported on first launch.
 
-| Install type | In-app update |
-| --- | --- |
-| Windows (`-setup.exe`) | ✅ Updates itself |
-| Linux AppImage | ✅ Updates itself |
-| Linux `.deb` / `.rpm` | ⬇️ Shows a **Download** button. Install the new package as described in [[Installation#linux]]. |
+## Version 0.2.0
 
-**0.1.x → 0.2:** 0.2 moved to a new repository ([Local-transcript/ui](https://github.com/Local-transcript/ui)), so 0.1 apps don't see it. Install 0.2 by hand once; your meetings, recordings and settings are imported on first launch.
-
-## Manual update
-
-You can always download the newest installer from the website or [GitHub Releases](https://github.com/Local-transcript/ui/releases) and install it over the old version. Your meetings and settings are kept.
+0.2.0 still has the old **Check for updates** button and an optional launch check (off by default). There is no update feed for it to read, so it finds nothing. Update it by hand as above.
