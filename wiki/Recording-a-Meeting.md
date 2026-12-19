@@ -4,7 +4,7 @@ Recording is the core of the app, and it **never depends on AI**. Audio goes to 
 
 ## Start a new meeting
 
-Click **New meeting** in the top bar or press `Ctrl+N` (`Cmd+N` on macOS).
+Click **New meeting** in the top bar or press `Ctrl+N`.
 
 ![New Meeting screen](images/app-new-meeting.png)
 
@@ -27,7 +27,6 @@ How system audio is captured on each platform:
 | OS | Method |
 | --- | --- |
 | Windows | WASAPI loopback |
-| macOS 14.2+ | CoreAudio tap. On older macOS, Device / Mic + Device may not be available; use **Speaker** or **Import audio file** instead. |
 | Linux | PulseAudio / PipeWire |
 
 ### Step 2: name it (optional)

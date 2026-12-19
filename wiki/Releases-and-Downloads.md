@@ -4,7 +4,7 @@ The download section reads **GitHub Releases** live, on every visit, from two re
 
 ```
 GET https://api.github.com/repos/Local-transcript/ui/releases?per_page=100          # 0.2 and later
-GET https://api.github.com/repos/GrzeskoByte/local-transcript/releases?per_page=100  # 0.1.x, last macOS builds
+GET https://api.github.com/repos/GrzeskoByte/local-transcript/releases?per_page=100  # 0.1.x
 ```
 
 They are merged; a version found in `Local-transcript/ui` wins.
@@ -20,15 +20,14 @@ The app's `release.yml` workflow publishes **one release per platform** for each
 | `v<ver>-windows` | `LocalTranscriber_<ver>_windows_{x64,arm64}-setup.exe`, `_windows_x64.msi` |
 | `v<ver>-ubuntu` | `LocalTranscriber_<ver>_linux_{amd64,arm64}.{deb,AppImage,rpm}` |
 
-| `v<ver>-macos` (0.1.x only) | `LocalTranscriber_<ver>_macos_{arm64,x64}.dmg` |
 
-Every release also includes `SHA256SUMS.txt`. macOS has no tab since 0.2; its 0.1 builds stay in the version history.
+Every release also includes `SHA256SUMS.txt`. macOS is not supported: `-macos` releases and `.dmg` files are never listed.
 
 The core-only packages (`Local-transcript/core`, tag `v<ver>`: `.tar.gz`, `.deb`, `.zip`) are linked from the site's **Terminal** section, not listed.
 
 ## How the site reads them
 
-- Tags matching `v<major>.<minor>.<patch>` with an optional `-windows` / `-macos` / `-ubuntu` suffix are merged into one entry per version.
+- Tags matching `v<major>.<minor>.<patch>` with an optional `-windows` / `-ubuntu` suffix are merged (`-macos` releases are skipped) into one entry per version.
 - Other tags are ignored, for example the app's **`updater`** release that holds `latest.json`.
 - Files that aren't installers are ignored: `.sig`, `.json`, `.txt`, `.tar.gz`, `.zip`, `.blockmap`.
 - **Draft** releases aren't visible to the API, so they appear only once published.

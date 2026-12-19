@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docs — Local Transcriber</title>
+  <meta name="description" content="Local Transcriber docs: every feature, the ltc command line and terminal UI, all versions and checksums, building from source, self-hosting and the FAQ.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/logo.svg?v=3" type="image/svg+xml">
+  <link rel="canonical" href="https://transcript.sierock.com/docs">
+  <meta property="og:title" content="Local Transcriber docs — terminal, versions, self-hosting">
+  <meta property="og:description" content="Private meeting recorder with on-device transcription and local AI summaries — desktop app, CLI and terminal UI. Windows · Linux.">
+  <meta property="og:image" content="https://transcript.sierock.com/assets/og-image.jpg?v=3">
+  <meta property="og:url" content="https://transcript.sierock.com/docs">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/archivo-black-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <nav class="navwin" aria-label="Main">
+    <a class="brand" href="/"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>local-transcriber</a>
+    <span class="navlinks">
+      <a class="nl" href="#more">Features</a>
+      <a class="nl" href="#cli">Terminal</a>
+      <a class="nl" href="#server">Self-host</a>
+      <a class="nl y" href="#releases-all">Versions</a>
+      <a class="nl" href="#faq">FAQ</a>
+      <a class="nl x" href="/">Home</a>
+    </span>
+    <span class="topbar-fill" aria-hidden="true"></span>
+    <button class="thbtn" id="themeBtn" aria-expanded="false" aria-controls="themePop" aria-label="Theme colours"><i style="background: var(--pink)"></i><i style="background: var(--hot)"></i><span class="lbl">Theme</span></button>
+    <a class="ncta" href="/#download">Download<span class="lbl"> · free</span></a>
+  </nav>
+  <section class="win thpop" id="themePop" role="dialog" aria-label="Theme colours" hidden>
+    <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">theme · this visit only</span><button class="thx" data-theme-close aria-label="Close theme picker">×</button></div>
+    <div class="picker" data-picker>
+      <div><p class="thlbl"><span>Brand</span><code data-cur="brand">#f48ca8</code></p><div class="sw" role="group" aria-label="Brand colour" data-swatches="brand"></div></div>
+      <div><p class="thlbl"><span>Accent</span><code data-cur="accent">#ff4e7e</code></p><div class="sw" role="group" aria-label="Accent colour" data-swatches="accent"></div></div>
+      <div class="row"><button class="btn" data-theme-reset>Reset</button><button class="btn" style="background: var(--hot)" data-theme-close>[x] Done</button></div>
+      <p class="note">Nothing is saved — the page goes back to pink when you leave. The app has the same picker in Settings → Appearance.</p>
+    </div>
+  </section>
+</header>
+
+<main id="main">
+
+<!-- ============ DOCS HEAD ============ -->
+<section id="top" class="sec pink hero docs-head" aria-labelledby="docsH">
+  <div class="ht" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1 class="mega" id="docsH"><span>Docs.</span></h1>
+    <p class="lede">Everything that didn't fit on the <a href="/">home page</a>: every feature, the command line, all versions, building from source and self-hosting. The step-by-step user manual, with screenshots, is in the <a href="https://github.com/Local-transcript/landing/wiki" target="_blank" rel="noopener">wiki</a>.</p>
+    <nav aria-label="On this page"><ul class="tags toc"><li><a class="tag" href="#more">More features</a></li><li><a class="tag" href="#cli">Terminal: ltc + TUI</a></li><li><a class="tag" href="#yours">Make it yours</a></li><li><a class="tag" href="#install-script">One-line install</a></li><li><a class="tag" href="#releases-all">All versions</a></li><li><a class="tag" href="#build">Build from source</a></li><li><a class="tag" href="#server">Self-host</a></li><li><a class="tag" href="#faq">FAQ</a></li></ul></nav>
+  </div>
+</section>
+
+<!-- ============ MORE FEATURES ============ -->
+<section id="more" class="sec dotted" aria-labelledby="moreH">
+  <div class="wrap">
+    <h2 class="h2" id="moreH">More features.</h2>
+    <p class="intro">The rest of what the app does, beyond the basics on the home page.</p>
+    <div class="feat">
+      <article class="win"><div class="bar hot"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">gpu</span><span class="r" style="font-weight: 800">NEW</span></div><div class="bd"><h3>One-click GPU</h3><p>Vulkan and CUDA acceleration through voxtype on Linux, or your own CUDA/Vulkan whisper.cpp build.</p><div class="mini" aria-hidden="true">gpu: active
+backend: vulkan</div></div></article>
+      <article class="win"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">models</span></div><div class="bd"><h3>Tiered model catalog</h3><p>Models ranked S–D by accuracy. Pick, download, done.</p><div class="mini" aria-hidden="true">S  parakeet-tdt-0.6b
+A  large-v3-turbo
+B  small.en</div></div></article>
+      <article class="win"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">calendar</span></div><div class="bd"><h3>Your company calendar</h3><p>CalDAV — SOGo, Nextcloud, Zimbra, Kerio — plus Microsoft Graph and Exchange EWS. Follow-ups stay drafts until you click Approve.</p><div class="mini" aria-hidden="true">CalDAV · MS Graph · EWS
+→ draft · Approve</div></div></article>
+      <article class="win"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">sharing</span></div><div class="bd"><h3>Team sharing without a backend</h3><p>Publish transcripts and summaries to a GitLab wiki, issue or repository folder. Access follows project membership.</p><div class="mini" aria-hidden="true">Wiki page
+meetings/&lt;slug&gt;/
+Issue</div></div></article>
+      <article class="win"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">updates</span></div><div class="bd"><h3>Updates on your terms</h3><p>The update check is off until you turn it on. Then one click on Update &amp; restart downloads, verifies and installs — never mid-recording.</p><div class="mini" aria-hidden="true">Update available<span id="updLine"></span>
+[x] signature verified</div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TERMINAL ============ -->
+<section id="cli" class="sec" aria-labelledby="cliH">
+  <div class="wrap">
+    <h2 class="h2" id="cliH">Lives in your terminal too.</h2>
+    <p class="intro">The recording and transcription engine is a small background service (<code>ltcd</code>). The desktop app is one way to drive it; the <code>ltc</code> command line and its terminal UI are another. Same meetings, same settings — start a recording in the terminal and stop it in the app.</p>
+    <div class="srv-grid">
+      <section class="win sh-lg srv-step" aria-labelledby="cli1H">
+        <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">ltc · command line</span><span class="r">scriptable</span></div>
+        <div class="body"><h3 id="cli1H">Every action is a command</h3><p>Commands print text for you and JSON for scripts. <code>ltc --help</code> lists them all; <code>ltc --skill</code> is a manual written for coding agents.</p></div>
+        <div class="codebox">
+<pre class="code">$ ltc record start --mode dual   <span class="c"># Ctrl+C stops and saves</span>
+$ ltc ls
+$ ltc transcribe &lt;id&gt;            <span class="c"># progress; Ctrl+C cancels</span>
+$ ltc summarize &lt;id&gt;
+$ ltc export &lt;id&gt; --format md
+$ ltc search "roadmap"
+$ ltc service install            <span class="c"># start the core at login</span></pre>
+          <button class="btn btn-sm" data-copy="ltc record start --mode dual" aria-label="Copy the record command">Copy</button>
+        </div>
+      </section>
+      <section class="win sh-lg srv-step" aria-labelledby="cli2H">
+        <div class="bar hot"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">ltc tui · terminal UI</span><span class="r">NEW</span></div>
+        <div class="body"><h3 id="cli2H">The whole app, in a terminal</h3><p>Meetings with search and status filters, a recording room with level meters and the live transcript, transcripts and summaries, model downloads.</p></div>
+        <div class="codebox">
+<pre class="code"><span class="c"> local-transcript · ● REC 12:04</span>
+ All │ Not transcribed │ Transcribed
+ 14 Dec  Q3 roadmap sync     done
+ 13 Dec  Design review       —
+ 12 Dec  1:1 with Ana        done
+<span class="p"> / search · n new · Enter open · q quit</span></pre>
+        </div>
+      </section>
+    </div>
+    <section class="win sh-md block srv-first" aria-labelledby="cli3H">
+      <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">get ltc</span></div>
+      <div class="install">
+        <h3 id="cli3H">Two ways to get it</h3>
+        <ol>
+          <li><span><b>Already have the desktop app?</b> It includes the CLI: <code>local-transcribe --cli ls</code>, <code>local-transcribe tui</code> (AppImage: <code>./LocalTranscriber_*.AppImage tui</code>).</span></li>
+          <li><span><b>No desktop needed</b> (servers, terminal-only setups): the core packages — <code>ltcd</code>, <code>ltc</code>, the whisper.cpp engine and speaker detection, as <code>.tar.gz</code> / <code>.deb</code> for Linux x64 and ARM64 and a <code>.zip</code> for Windows — on <a href="https://github.com/Local-transcript/core/releases" target="_blank" rel="noopener">Local-transcript/core releases</a>. Or in one line: <code>curl -fsSL https://transcript.sierock.com/install.sh | sh -s -- --core</code> (<a href="#install-script">options</a>).</span></li>
+        </ol>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ============ MAKE IT YOURS ============ -->
+<section id="yours" class="sec" aria-labelledby="yoursH">
+  <div class="wrap yours">
+    <div>
+      <h2 class="h2" id="yoursH">Make it yours.</h2>
+      <p class="intro" style="margin-bottom: 28px">Pick a brand colour and an accent. The app has the same two controls in Settings → Appearance, and the whole interface follows. Try it here — this page changes with you.</p>
+      <section class="win sh-lg" aria-label="Theme picker">
+        <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">appearance</span></div>
+        <div class="picker" data-picker>
+          <div><p class="thlbl"><span>Brand</span><code data-cur="brand">#f48ca8</code></p><div class="sw" role="group" aria-label="Brand colour" data-swatches="brand"></div></div>
+          <div><p class="thlbl"><span>Accent</span><code data-cur="accent">#ff4e7e</code></p><div class="sw" role="group" aria-label="Accent colour" data-swatches="accent"></div></div>
+          <div class="row"><button class="btn" data-theme-reset>Reset to default</button></div>
+        </div>
+      </section>
+    </div>
+    <section class="win sh-xl preview" aria-label="Preview of the app with your colours">
+      <div class="bar pnk"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">q3 roadmap sync · after recording</span></div>
+      <div class="in">
+        <div class="ht" aria-hidden="true"></div>
+        <div class="steps4"><span>[x] 01 Transcribe</span><span>02 GitLab</span><span>03 Calendar</span><span>04 Export</span></div>
+        <div class="issues">
+          <div><b>[x]</b> Finish crash-recovery QA <span class="tag p">qa</span></div>
+          <div><b>[x]</b> Ship GitLab export · one folder per meeting <span class="tag p">feature</span></div>
+          <div><b>[ ]</b> Release candidate for offline mode <span class="tag">release</span></div>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap" aria-hidden="true"><span class="btn" style="background: var(--hot)">Create 2 issues →</span><span class="btn">Skip</span></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ============ VERSIONS ============ -->
+<section id="versions" class="sec pink" aria-labelledby="verH" style="overflow: hidden">
+  <div class="ht" aria-hidden="true"></div>
+  <div class="wrap">
+    <h2 class="h2" id="verH">Versions &amp; source.</h2>
+    <p class="intro">Every release of the desktop app, read live from GitHub, and how to build it yourself. The newest installer for your computer is on the <a href="/#download">home page</a>.</p>
+    <p class="dl-note" id="dlNote" hidden></p>
+    <div class="docs-notes">
+        <section class="win sh-md"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">install once</span></div><div class="body">No account, no setup wizard. Coming from 0.1? 0.2 has a new home, so install it once from here — your meetings are imported on first launch.</div></section>
+        <section class="win sh-md"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">verify</span></div><div class="body">Every binary lists its SHA-256. Compare with <code id="shaCmd">sha256sum &lt;file&gt;</code>.</div></section>
+        <section class="win sh-md" id="dlCounter" hidden><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">download counter</span></div><div class="body" style="display: flex; flex-direction: column; gap: 8px"><span class="counter" id="dlCount">—</span><p>Downloads and in-app updates of all releases, as counted by GitHub Releases — the public total across every version and platform. No cookies, no IDs, no personal data. Just a number.</p></div></section>
+    </div>
+
+    <!-- one-line installers -->
+    <section class="win sh-lg block" id="install-script" aria-labelledby="instH">
+      <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t"><span id="instH">install from a terminal · install.sh / install.ps1</span></span></div>
+      <div class="build-grid">
+<pre class="code"><span class="c"># Linux: AppImage → ~/.local/bin + menu entry (no sudo)</span>
+$ curl -fsSL https://transcript.sierock.com/install.sh | sh
+<span class="c"># other packages, a version, or download only</span>
+$ curl -fsSL https://transcript.sierock.com/install.sh | sh -s -- --deb
+$ ... | sh -s -- --rpm
+$ ... | sh -s -- --core          <span class="c"># only ltcd + ltc, no desktop</span>
+$ ... | sh -s -- --version 0.2.0
+$ ... | sh -s -- --download-only</pre>
+<pre class="code"><span class="c"># Windows (PowerShell): runs the installer, no admin</span>
+&gt; irm https://transcript.sierock.com/install.ps1 | iex
+<span class="c"># options: set before running</span>
+&gt; $env:LT_INSTALL = 'msi'       <span class="c"># or 'core'</span>
+&gt; $env:LT_VERSION = '0.2.0'
+&gt; $env:LT_DOWNLOAD_ONLY = '1'
+<span class="c"># macOS is not supported</span></pre>
+      </div>
+      <div class="body srv-foot"><p>Both scripts only talk to GitHub: they find the newest release, download the file, check it against the release's <code>SHA256SUMS.txt</code> and stop if it doesn't match. Read them first if you like: <a href="/install.sh">install.sh</a> · <a href="/install.ps1">install.ps1</a>. <code>--core</code> needs a release of <a href="https://github.com/Local-transcript/core/releases" target="_blank" rel="noopener">the core packages</a>; until there is one, it says so.</p></div>
+    </section>
+
+    <!-- all binaries, all versions -->
+    <section class="win sh-lg block" id="releases-all" aria-labelledby="relH">
+      <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t" id="relH">all binaries &amp; versions · live from GitHub Releases</span></div>
+      <div class="filter" id="platFilter" role="group" aria-label="Filter by platform">
+        <button data-f="all" aria-pressed="true">All</button>
+        <button data-f="win" aria-pressed="false">Windows</button>
+        <button data-f="linux" aria-pressed="false">Linux</button>
+      </div>
+      <div id="releases"></div>
+    </section>
+
+    <!-- build from source -->
+    <section class="win sh-lg block build" id="build" aria-label="Build from source">
+      <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">build.sh · Rust, Node 20+, Tauri prerequisites</span></div>
+      <div class="build-grid">
+<pre class="code"><span class="c"># the core: service + CLI + terminal UI</span>
+$ git clone https://github.com/Local-transcript/core
+$ cd core &amp;&amp; cargo build --release
+<span class="p"># → target/release/ltcd, ltc</span>
+<span class="c"># the desktop app (bundles the core)</span>
+$ git clone https://github.com/Local-transcript/ui
+$ cd ui &amp;&amp; npm install --ignore-scripts
+$ scripts/build-core.sh x86_64-unknown-linux-gnu
+$ npm run tauri:build</pre>
+<pre class="code"><span class="c"># optional: bring your own GPU engine</span>
+<span class="c"># Linux — voxtype with Vulkan/CUDA</span>
+$ sudo voxtype setup gpu --enable
+<span class="c"># Windows — CUDA/Vulkan whisper.cpp build</span>
+&gt; setx WHISPER_CLI_PATH C:\whisper\whisper-cli.exe</pre>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ============ SELF-HOST (server edition) ============ -->
+<section id="server" class="sec" aria-labelledby="srvH">
+  <div class="wrap">
+    <h2 class="h2" id="srvH">Self-host it for your team.</h2>
+    <p class="intro">The server edition is the 0.1 app in the browser, served by one Docker container on a machine you control. Your organization gets accounts, single sign-on and shared transcription — and every recording stays on your server.</p>
+    <ul class="tags srv-tags"><li class="tag h">Preview · 0.1 codebase</li><li class="tag k">ghcr.io/grzeskobyte/local-transcribe</li><li><a class="tag" href="https://hub.docker.com/r/greg91/local-transcribe" target="_blank" rel="noopener">Docker Hub: greg91/local-transcribe →</a></li><li class="tag">Linux amd64 · arm64</li><li class="tag">NVIDIA CUDA image</li><li class="tag">OpenID Connect SSO</li><li class="tag p">MIT · free</li></ul>
+
+    <div class="feat srv-feat">
+      <article class="win"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">accounts</span></div><div class="bd"><h3>Invites and single sign-on</h3><p>Invite-only local accounts, plus SSO through any OpenID Connect provider — Keycloak, Authentik, Entra ID, Google. A group can grant admin rights.</p><div class="mini" aria-hidden="true">Sign in with SSO
+→ lt-admins = admin</div></div></article>
+      <article class="win"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">private per user</span></div><div class="bd"><h3>Private per user</h3><p>Each person's meetings, recordings and settings live in their own folder. No one else can open them — admins included. Saved tokens are encrypted on disk.</p><div class="mini" aria-hidden="true">/data/users/&lt;uid&gt;/
+[x] encrypted tokens</div></div></article>
+      <article class="win"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">shared engine</span></div><div class="bd"><h3>One engine, shared fairly</h3><p>One whisper.cpp engine and one set of models, downloaded once by an admin and shared between users. Speaker detection included; CUDA for NVIDIA GPUs.</p><div class="mini" aria-hidden="true">queue: round-robin per user
+backend: cuda</div></div></article>
+      <article class="win"><div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">stays on your server</span></div><div class="bd"><h3>Nothing leaves the host</h3><p>Only sign-in with your SSO provider and the integrations a user turns on (GitLab, calendar, AI) reach the network.</p><div class="mini" aria-hidden="true">audio → your server
+uploads to us: 0</div></div></article>
+    </div>
+
+    <div class="srv-grid">
+      <section class="win sh-lg srv-step" aria-labelledby="srv1H">
+        <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">01 · try it on one machine</span><span class="r">docker run</span></div>
+        <div class="body"><h3 id="srv1H">Try it in one command</h3><p>Needs Docker. The app is reachable from this computer only, and the microphone works on <code>localhost</code> without HTTPS.</p></div>
+        <div class="codebox">
+<pre class="code"><span class="c"># create the first admin login</span>
+$ umask 077
+$ printf 'LT_ADMIN_EMAIL=you@example.com\nLT_ADMIN_PASSWORD=%s\n' \
+    "$(openssl rand -base64 18)" &gt; lt.env
+$ cat lt.env
+<span class="c"># start the server</span>
+$ docker run -d --name local-transcribe --restart unless-stopped \
+    -p 127.0.0.1:8080:8080 -v lt-data:/data --env-file lt.env \
+    ghcr.io/grzeskobyte/local-transcribe:latest
+<span class="p"># → open http://localhost:8080</span></pre>
+          <button class="btn btn-sm" data-copy="umask 077&#10;printf 'LT_ADMIN_EMAIL=you@example.com\nLT_ADMIN_PASSWORD=%s\n' &quot;$(openssl rand -base64 18)&quot; &gt; lt.env&#10;cat lt.env&#10;docker run -d --name local-transcribe --restart unless-stopped \&#10;  -p 127.0.0.1:8080:8080 -v lt-data:/data --env-file lt.env \&#10;  ghcr.io/grzeskobyte/local-transcribe:latest" aria-label="Copy the one-machine commands">Copy</button>
+        </div>
+        <div class="body srv-foot"><p>Stop it with <code>docker stop local-transcribe</code>. Remove everything, recordings included: <code>docker rm -f local-transcribe &amp;&amp; docker volume rm lt-data</code>.</p></div>
+      </section>
+
+      <section class="win sh-lg srv-step" aria-labelledby="srv2H">
+        <div class="bar hot"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">02 · run it for a team</span><span class="r">docker compose</span></div>
+        <div class="body"><h3 id="srv2H">Compose with automatic HTTPS</h3><p>Browsers allow the microphone only over HTTPS, so other computers need it. The included Caddy proxy gets a certificate for you.</p></div>
+        <div class="codebox">
+<pre class="code"><span class="c"># a. get the config and start the app</span>
+$ git clone -b server https://github.com/GrzeskoByte/local-transcript.git
+$ cd local-transcript
+$ umask 077
+$ cp deploy/.env.example .env
+<span class="c">#    set LT_ADMIN_EMAIL + LT_ADMIN_PASSWORD in .env</span>
+$ docker compose up -d</pre>
+          <button class="btn btn-sm" data-copy="git clone -b server https://github.com/GrzeskoByte/local-transcript.git&#10;cd local-transcript&#10;umask 077&#10;cp deploy/.env.example .env&#10;docker compose up -d" aria-label="Copy the Compose commands">Copy</button>
+        </div>
+        <div class="codebox">
+<pre class="code"><span class="c"># b. point DNS at the server, open ports 80 + 443,</span>
+<span class="c">#    then add to .env:</span>
+LT_DOMAIN=transcribe.example.com
+LT_PUBLIC_URL=https://transcribe.example.com
+$ docker compose --profile https up -d</pre>
+          <button class="btn btn-sm" data-copy="docker compose --profile https up -d" aria-label="Copy the HTTPS command">Copy</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="win sh-md block srv-first" aria-labelledby="srv3H">
+      <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">03 · after the first start</span></div>
+      <div class="install">
+        <h3 id="srv3H">First sign-in</h3>
+        <ol>
+          <li><span>Open <code>http://localhost:8080</code> (or your HTTPS address) and sign in with the admin email and password from <code>lt.env</code> / <code>.env</code>.</span></li>
+          <li><span><b>Settings → Models</b>: download a model for everyone. <code>large-v3-turbo-q5_0</code> is a good start; <code>base</code> is fastest on a small CPU.</span></li>
+          <li><span><b>Settings → Users</b>: invite people. Each gets a one-time link to set a password — or turn on single sign-on (below).</span></li>
+          <li><span>Remove the two <code>LT_ADMIN_*</code> lines. The admin account is created only while the database has no users.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="win sh-lg block srv-ops" aria-labelledby="srv4H">
+      <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t" id="srv4H">operate.md · common tasks</span></div>
+      <div class="srv-tbl">
+        <table class="ptbl">
+          <thead><tr><th scope="col">To</th><th scope="col">Do</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Turn on single sign-on</th><td>Set <code>LT_OIDC_ISSUER</code>, <code>LT_OIDC_CLIENT_ID</code>, <code>LT_OIDC_CLIENT_SECRET</code> (and <code>LT_OIDC_ADMIN_GROUP</code>) in <code>.env</code>, or use <b>Settings → Sign-in</b>. Redirect URI: <code>&lt;LT_PUBLIC_URL&gt;/auth/oidc/callback</code>.</td></tr>
+            <tr><th scope="row">Use an NVIDIA GPU</th><td><code>docker compose -f docker-compose.yml -f deploy/docker-compose.gpu.yml up -d</code> — needs the NVIDIA Container Toolkit.</td></tr>
+            <tr><th scope="row">Limit storage per user</th><td><code>LT_USER_QUOTA_MB=2000</code> (0 = unlimited).</td></tr>
+            <tr><th scope="row">Reach an internal calendar</th><td><code>LT_CALENDAR_ALLOWED_HOSTS=calendar.company.local,10.0.0.0/8</code> — private addresses are blocked otherwise.</td></tr>
+            <tr><th scope="row">Pin a version</th><td><code>LT_IMAGE=ghcr.io/grzeskobyte/local-transcribe:&lt;version&gt;</code> (GPU: <code>&lt;version&gt;-cuda</code>).</td></tr>
+            <tr><th scope="row">Upgrade</th><td>Back up, then <code>docker compose pull app &amp;&amp; docker compose up -d app</code>.</td></tr>
+            <tr><th scope="row">Back up</th><td>Stop the app and archive the <code>lt-data</code> volume. It holds the accounts, recordings, transcripts, models and the encryption key.</td></tr>
+            <tr><th scope="row">Reset a password</th><td><code>docker compose exec app lt-server admin reset-password --email you@example.com</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="dl-note srv-note"><span><b>[!] Preview release.</b> The server edition is new: try it on one machine first, back up the <code>lt-data</code> volume, and pin a version before your team relies on it. <b>Recording runs in the browser</b>, so system-sound capture and the desktop-only tools (local folders, Thunderbird, OpenCode, Claude Code) are not available in the server edition — use the desktop app for those. It is built from the 0.1 code (the <code>server</code> branch of GrzeskoByte/local-transcript), not yet from the new core; for one machine without a screen, the <a href="#cli">core packages</a> already run headless.</span></div>
+    <p class="more">The full guide — HTTPS behind your own proxy, settings for each SSO provider, a Keycloak demo, backup and restore — is in <a href="https://github.com/GrzeskoByte/local-transcript/blob/server/deploy/README.md" target="_blank" rel="noopener">deploy/README.md</a> and the <a href="https://github.com/Local-transcript/landing/wiki/Server-Edition" target="_blank" rel="noopener">Server Edition docs</a>.</p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="sec dotted" aria-labelledby="faqH">
+  <div class="wrap">
+    <h2 class="h2" id="faqH">More questions.</h2>
+    <div class="faq">
+      <details open><summary><span class="q" aria-hidden="true">?</span>Do I need to install anything else?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>No. The transcription engine (whisper.cpp), speaker detection and the <code>ltc</code> command line ship inside the app. The first time you click <b>Transcribe</b>, it downloads its speech model once (about 550 MB) with a progress bar — after that everything works offline. Power users can plug in their own GPU engine (voxtype or a whisper.cpp build) and the app will use it automatically.</p></div></details>
+      <details><summary><span class="q" aria-hidden="true">?</span>How do I update?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>Turn on the update check in <b>Settings → App → Updates</b> (it is off by default), or check by hand there. When a new version is out, click <b>Update &amp; restart</b>; updating is paused while you're recording or transcribing. On Linux the AppImage updates itself; <code>.deb</code> and <code>.rpm</code> installs get a Download button instead. <b>Coming from 0.1.x?</b> 0.2 moved to the <a href="https://github.com/Local-transcript" target="_blank" rel="noopener">Local-transcript</a> organization, so 0.1 apps won't offer it: download it once here. Your meetings, recordings and settings are imported on first launch.</p></div></details>
+      <details><summary><span class="q" aria-hidden="true">?</span>Which calendars work?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>Anything that speaks CalDAV — SOGo, Nextcloud, Zimbra, Kerio and others — plus Microsoft 365 (Graph) and on-prem Exchange (EWS). Your mail settings (IMAP/SMTP) don't carry calendars, so Settings offers shortcuts: <b>Detect from server</b> tries the usual addresses and lists your calendars, <b>Find in Thunderbird</b> reuses the calendars Thunderbird already knows (without passwords), and <b>Use SOGo address</b> fills it in from your host and username. A meeting can have several follow-up events, and each one is a draft until you approve it.</p></div></details>
+      <details><summary><span class="q" aria-hidden="true">?</span>Which speech model should I use?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>Start with <code>large-v3-turbo</code> — it's the default and a great balance of speed and accuracy. For the best accuracy, <code>parakeet-tdt-0.6b-v3</code> sits at the top of the S-tier; on Linux it needs voxtype's ONNX variant. Settings ranks every model so the choice is obvious.</p></div></details>
+      <details><summary><span class="q" aria-hidden="true">?</span>What happens if transcription fails?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>Nothing bad. The recording is the source of truth and is never modified by transcription. You'll see "Your original recording is still safe." and a Retry button.</p></div></details>
+      <details><summary><span class="q" aria-hidden="true">?</span>Is there a macOS version?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>No. Local Transcriber runs on Windows and Linux; macOS is not supported.</p></div></details>
+      <details><summary><span class="q" aria-hidden="true">?</span>Can I use it without the window — over SSH, on a server, in scripts?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>Yes. Everything runs in a background service, and <code>ltc</code> drives it: <code>ltc record start</code>, <code>ltc transcribe &lt;id&gt;</code>, <code>ltc export</code>, or <code>ltc tui</code> for the interactive version. The desktop app includes it (<code>local-transcribe --cli …</code>); the <a href="https://github.com/Local-transcript/core/releases" target="_blank" rel="noopener">core packages</a> install it without a desktop. See <a href="#cli">Terminal</a>.</p></div></details>
+      <details><summary><span class="q" aria-hidden="true">?</span>Can my company host it on its own server?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>Yes. The <a href="#server">server edition</a> runs the same app in the browser from one Docker container (<code>ghcr.io/grzeskobyte/local-transcribe</code>), with invite-only accounts, optional single sign-on through OpenID Connect, private storage for each user and one shared transcription engine — CPU or NVIDIA GPU. Recordings and transcripts stay on your server. It is a preview release for now: test it before your team depends on it, and pin a version for production.</p></div></details>
+    </div>
+    <p class="more">Still stuck? The <a href="https://github.com/Local-transcript/landing/wiki" target="_blank" rel="noopener">wiki</a> has the full user manual — installation, recording, transcription, integrations and troubleshooting, with screenshots.</p>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <span><span class="mark">[x]</span> Copyright © 2026 GrzeskoByte · <a href="https://github.com/Local-transcript/ui/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a></span>
+    <span class="links"><a href="/">Home</a><a href="/#download">Download</a><a href="https://github.com/Local-transcript/ui/releases" target="_blank" rel="noopener">Releases</a><a href="https://github.com/Local-transcript/landing/wiki" target="_blank" rel="noopener">Wiki</a><a href="https://github.com/Local-transcript" target="_blank" rel="noopener">Source</a><a href="/privacy">Privacy</a><a href="/legal">Legal notice</a></span>
+  </div>
+  <div class="wrap maker">
+    <span>Made by <a href="https://sierock.com/" target="_blank" rel="noopener">Grzegorz Sierocki</a></span>
+    <span class="links"><a href="https://equivaleat.sierock.com/" target="_blank" rel="noopener">Equivaleat</a><a href="https://github.com/GrzeskoByte/obsidian-gitlab-wiki-integration" target="_blank" rel="noopener">Git Wiki Integration</a><a href="https://github.com/GrzeskoByte/claude-for-PM" target="_blank" rel="noopener">Claude mode for PM</a><a href="https://github.com/GrzeskoByte/claude-casino" target="_blank" rel="noopener">Claude Gambler</a><a href="https://github.com/GrzeskoByte/claude-work-visualized" target="_blank" rel="noopener">Claude Work Visualized</a><a href="https://github.com/GrzeskoByte/OmaGrid" target="_blank" rel="noopener">OmaGrid</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="site.js" defer></script>
+<script src="app.js" defer></script>
+<!-- Vercel Web Analytics + Speed Insights (cookieless, no device storage; described in privacy.html) -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

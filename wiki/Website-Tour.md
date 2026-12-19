@@ -15,12 +15,6 @@ A section-by-section guide to the Local Transcriber landing page. It's a single 
 | **App windows** | A recording window, a transcript and a summary, stacked like the app. |
 | **Ticker** | No account · No cloud · No uploads · MIT · whisper.cpp · Parakeet · Ollama · platforms. |
 
-## Fifteen-second tour
-
-![Tour](images/landing-tour.png)
-
-The showreel in a player window. **Play** starts it; the three phases (Record → Transcribe → Share) light up as the video reaches each scene, with a progress bar and timer. The scene start times live in `data-at` on `#phases` in `index.html` — update them if the showreel is replaced.
-
 ## How it works
 
 ![How it works](images/landing-how-it-works.png)
@@ -50,7 +44,7 @@ A table of exactly what can leave the user's computer, and when, plus "0 account
 ![Download section](images/landing-download-full.png)
 
 - **Release row**: newest version and release date. The lamp turns grey while loading or when offline.
-- **Platform tabs**: **Windows / Linux** (Mac visitors get a note: macOS is not supported since 0.2, the last 0.1 build is in the history). Your platform is tagged **you**. Use the arrow keys to move between tabs.
+- **Platform tabs**: **Windows / Linux** (Mac visitors get a note: macOS is not supported). Your platform is tagged **you**. Use the arrow keys to move between tabs.
 - **Lead strip**: what we detected ("We think you're on Linux") and the big download button for the recommended file (picked by OS and CPU).
 - **File rows**: every file for that platform in the newest version, with package, architecture, size, **Download** and **Copy SHA-256**.
 - **Install**: numbered steps for the recommended file. Commands have a **Copy** button.
@@ -73,7 +67,7 @@ The total number of downloads across every release, installs and in-app updates 
 
 ![All binaries and versions](images/landing-all-versions.png)
 
-Every version, newest first. The latest one is expanded. Each version lists every binary (platform, package, architecture, file, size, **Get**) and links to each platform's release notes. Use **All / macOS / Windows / Linux** to filter.
+Every version, newest first. The latest one is expanded. Each version lists every binary (platform, package, architecture, file, size, **Get**) and links to each platform's release notes. Use **All / Windows / Linux** to filter.
 
 ### Build from source
 

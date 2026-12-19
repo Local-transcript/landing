@@ -2,7 +2,7 @@
 
 Live at **https://transcript.sierock.com** (Vercel).
 
-Static site, no build step, no dependencies: `index.html` + `styles.css` + `app.js` + `site.js` + `assets/`.
+Static site, no build step, no dependencies: `install.sh` / `install.ps1` (one-line installers, served as text) + `index.html` (the short home page) + `docs.html` (served at `/docs`: tour, all features, terminal, versions, build, self-host, full FAQ) + `styles.css` + `app.js` (shared by both pages; every element is optional) + `site.js` + `assets/`.
 Part of the [Local-transcript](https://github.com/Local-transcript) organization:
 [`core`](https://github.com/Local-transcript/core) (the `ltcd` service, `ltc` CLI and terminal UI),
 [`ui`](https://github.com/Local-transcript/ui) (the desktop app) and this site.
@@ -26,7 +26,7 @@ Wiki tab once so GitHub creates the wiki repo). See `wiki/Contributing-to-the-Wi
 
 The download section reads **GitHub Releases** live from two repositories and merges
 them: `Local-transcript/ui` (0.2 and later) first, then the original
-`GrzeskoByte/local-transcript` (0.1.x, including the last macOS builds). A version found
+`GrzeskoByte/local-transcript` (0.1.x). A version found
 in the first repository wins. Each version is published as one release per platform by
 the app's `release.yml` workflow:
 
@@ -34,10 +34,9 @@ the app's `release.yml` workflow:
 | --- | --- |
 | `v<ver>-windows` | `LocalTranscriber_<ver>_windows_{x64,arm64}-setup.exe`, `_windows_x64.msi` |
 | `v<ver>-ubuntu` | `LocalTranscriber_<ver>_linux_{amd64,arm64}.{deb,AppImage,rpm}` |
-| `v<ver>-macos` (0.1.x only) | `LocalTranscriber_<ver>_macos_{arm64,x64}.dmg` |
 
-macOS is not supported since 0.2: there is no macOS tab; Mac visitors get a note
-pointing at the last 0.1 build in the version history. The core-only packages
+macOS is not supported: `-macos` releases and `.dmg` files are never listed, and Mac
+visitors get a note saying so. The core-only packages
 (`Local-transcript/core` releases) are linked from the **Terminal** section, not listed.
 
 The page always shows the newest version: the version number, hero button and file list
@@ -78,9 +77,8 @@ Two sources, because not every download goes through this site:
       done | jq -r '.[] | .assets[] | "\(.download_count)\t\(.name)"' | sort -rn
 
   The **Download counter** in the download section shows this live: the sum of
-  `download_count` over every installer (`.dmg`, `.exe`, `.msi`, `.AppImage`,
-  `.deb`, `.rpm`) of every release, plus the macOS update bundles
-  (`.app.tar.gz`), so it counts installs **and** in-app updates on every
+  `download_count` over every installer (`.exe`, `.msi`, `.AppImage`,
+  `.deb`, `.rpm`) of every Windows and Linux release, so it counts installs **and** in-app updates on every
   platform (Windows and the AppImage update by re-downloading the installer
   itself). Update checks (`latest.json`) and signatures (`.sig`) are left out.
   It is hidden if GitHub can't be reached.

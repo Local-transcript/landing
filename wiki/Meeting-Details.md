@@ -26,7 +26,7 @@ Full page view of a transcribed meeting:
 
 - Each line has a **timestamp**. Click it to play from there.
 - **Follow playback** highlights the line being played and scrolls to it.
-- **Search transcript** (`Ctrl/Cmd+F`) highlights matches on this page.
+- **Search transcript** (`Ctrl+F`) highlights matches on this page.
 - **Copy** copies the whole transcript.
 - **Re-transcribe** / **Model & language…** run transcription again (see [[Transcription]]).
 - Lines from older two-track recordings are labeled **Me** / **Others**.

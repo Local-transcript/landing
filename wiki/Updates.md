@@ -18,7 +18,7 @@ Updates never install without your click. **Installing is paused while you're re
 | Linux AppImage | ✅ Updates itself |
 | Linux `.deb` / `.rpm` | ⬇️ Shows a **Download** button. Install the new package as described in [[Installation#linux]]. |
 
-**0.1.x → 0.2:** 0.2 moved to a new repository ([Local-transcript/ui](https://github.com/Local-transcript/ui)), so 0.1 apps don't see it. Install 0.2 by hand once; your meetings, recordings and settings are imported on first launch. macOS stays on 0.1.28 (not supported for now).
+**0.1.x → 0.2:** 0.2 moved to a new repository ([Local-transcript/ui](https://github.com/Local-transcript/ui)), so 0.1 apps don't see it. Install 0.2 by hand once; your meetings, recordings and settings are imported on first launch.
 
 ## Manual update
 

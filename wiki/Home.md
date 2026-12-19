@@ -11,7 +11,7 @@ This wiki covers two things:
 | 📘 **User manual** | Anyone using the desktop app | [[Installation]] → [[Getting Started]] |
 | 🌐 **Website guide** | Visitors and maintainers of the landing page ([transcript.sierock.com](https://transcript.sierock.com), source in [this repository](https://github.com/Local-transcript/landing)) | [[Website Tour]] → [[Website Development]] |
 
-The source lives in the [Local-transcript](https://github.com/Local-transcript) organization: [`core`](https://github.com/Local-transcript/core) (the background service `ltcd`, the `ltc` CLI and terminal UI) and [`ui`](https://github.com/Local-transcript/ui) (the desktop app). This repository holds only the static download/landing site. macOS is not supported for now (last build: 0.1.28).
+The source lives in the [Local-transcript](https://github.com/Local-transcript) organization: [`core`](https://github.com/Local-transcript/core) (the background service `ltcd`, the `ltc` CLI and terminal UI) and [`ui`](https://github.com/Local-transcript/ui) (the desktop app). This repository holds only the static download/landing site. macOS is not supported.
 
 ---
 

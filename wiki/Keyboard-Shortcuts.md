@@ -1,7 +1,5 @@
 # Keyboard Shortcuts
 
-On macOS, use `Cmd` wherever `Ctrl` is shown.
-
 | Shortcut | Where | Action |
 | --- | --- | --- |
 | `Ctrl+N` | Anywhere | New meeting, or go back to the recording in progress |

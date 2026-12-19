@@ -2,9 +2,25 @@
 
 Local Transcriber is free and needs no account. Download it from the **Download** section of [transcript.sierock.com](https://transcript.sierock.com/#download) or straight from [GitHub Releases](https://github.com/Local-transcript/ui/releases).
 
-> **macOS is not supported for now.** 0.2 ships for Windows and Linux. The last macOS build is 0.1.28, on the [0.1 releases page](https://github.com/GrzeskoByte/local-transcript/releases); it gets no updates.
+> **macOS is not supported.** Local Transcriber runs on Windows and Linux.
 >
 > **Coming from 0.1.x?** 0.2 moved to the [Local-transcript](https://github.com/Local-transcript) organization, so the 0.1 app won't offer it as an update. Install it once by hand; your meetings, recordings and settings are imported on first launch.
+
+## One-line install
+
+```sh
+# Linux: AppImage → ~/.local/bin + a menu entry, no sudo
+curl -fsSL https://transcript.sierock.com/install.sh | sh
+# or: … | sh -s -- --deb   (--rpm, --core, --version 0.2.0, --download-only)
+```
+
+```powershell
+# Windows (PowerShell): runs the installer, no admin needed
+irm https://transcript.sierock.com/install.ps1 | iex
+# options, set before running: $env:LT_INSTALL = 'msi' | 'core'; $env:LT_VERSION = '0.2.0'; $env:LT_DOWNLOAD_ONLY = '1'
+```
+
+Both scripts only talk to GitHub. They download the newest release, check it against the release's `SHA256SUMS.txt`, and stop without installing anything if it doesn't match. `--core` / `'core'` installs only `ltcd` + `ltc` (see [Command line only](#command-line-only-no-desktop-app)) and needs a release of the core packages. The steps below do the same by hand.
 
 ## System requirements
 

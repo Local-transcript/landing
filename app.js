@@ -82,36 +82,17 @@
     size(); recolor(); start();
   })($('#heroHt'));
 
-  /* ---------- tour: the showreel, with phases following playback ---------- */
-  const video = $('#reelVideo'), playBtn = $('#reelPlay'), phases = $$('#phases .phase');
-  const sceneAt = $('#phases').dataset.at.split(',').map(Number); // phase i runs from sceneAt[i] to sceneAt[i + 1]
-  function tourUpdate() {
-    const t = video.currentTime || 0, d = video.duration || 15, playing = !video.paused && !video.ended;
-    const finished = video.ended || t >= d - 0.05;
-    phases.forEach((p, i) => { p.classList.toggle('done', finished || t >= sceneAt[i + 1]); p.classList.toggle('on', !finished && t >= sceneAt[i] && t < sceneAt[i + 1]); });
-    $('#tourTime').textContent = '0:' + String(Math.floor(t)).padStart(2, '0');
-    $('#tourBar').style.width = Math.min(100, (t / d) * 100) + '%';
-    playBtn.textContent = playing ? '❚❚ Pause' : finished ? '↺ Replay' : '▶ Play';
-    playBtn.setAttribute('aria-label', playing ? 'Pause the tour' : 'Play the tour');
-  }
-  const togglePlay = () => { if (video.paused || video.ended) video.play().catch(() => {}); else video.pause(); };
-  playBtn.addEventListener('click', togglePlay);
-  video.addEventListener('click', togglePlay);
-  ['play', 'pause', 'ended', 'timeupdate', 'loadedmetadata'].forEach((ev) => video.addEventListener(ev, tourUpdate));
-  // timeupdate fires ~4×/s; smooth the bar while playing
-  video.addEventListener('play', function tick() { tourUpdate(); if (!video.paused && !video.ended) requestAnimationFrame(tick); });
-
   /* =========================================================
      Downloads — always the newest GitHub Release, read live
      ========================================================= */
   // The desktop app lives in the Local-transcript organization since 0.2.0;
-  // 0.1.x (and the last macOS builds) stay in the original repository.
+  // 0.1.x stays in the original repository. macOS is not supported: its old
+  // builds are never listed.
   const REPO = 'Local-transcript/ui';
   const REPOS = [REPO, 'GrzeskoByte/local-transcript'];
   const RELEASES_URL = `https://github.com/${REPO}/releases`;
   const OLD_RELEASES_URL = `https://github.com/${REPOS[1]}/releases`;
   const OS_META = {
-    mac: { name: 'macOS', req: 'not supported since 0.2.0' },
     win: { name: 'Windows', req: 'Windows 10 or 11 · WebView2 (preinstalled)' },
     linux: { name: 'Linux', req: 'x86_64 or ARM64 · webkit2gtk-4.1' },
   };
@@ -121,8 +102,7 @@
     const arch = /aarch64|arm64/i.test(name) ? 'arm64' : /x64|x86_64|amd64/i.test(name) ? 'x64' : 'universal';
     const archLabel = { arm64: 'ARM64', x64: 'x64', universal: 'Universal' }[arch];
     let os, kind, label, ext;
-    if (/\.dmg$/i.test(name)) { os = 'mac'; ext = 'dmg'; kind = 'dmg'; label = arch === 'arm64' ? 'Apple Silicon' : arch === 'x64' ? 'Intel' : 'Universal'; }
-    else if (/\.msi$/i.test(name)) { os = 'win'; ext = 'msi'; kind = 'msi'; label = 'MSI package'; }
+    if (/\.msi$/i.test(name)) { os = 'win'; ext = 'msi'; kind = 'msi'; label = 'MSI package'; }
     else if (/\.exe$/i.test(name)) { os = 'win'; ext = 'exe'; kind = 'exe'; label = 'Installer'; }
     else if (/\.appimage$/i.test(name)) { os = 'linux'; ext = 'AppImage'; kind = 'appimage'; label = 'AppImage · any distro'; }
     else if (/\.deb$/i.test(name)) { os = 'linux'; ext = 'deb'; kind = 'deb'; label = 'Debian · Ubuntu · Mint'; }
@@ -139,18 +119,16 @@
     for (const r of data) {
       if (r.draft) continue;
       const m = /^v?(\d+\.\d+\.\d+)(?:-(windows|macos|ubuntu))?$/.exec(r.tag_name);
-      if (!m) continue;
+      if (!m || m[2] === 'macos') continue; // macOS is not supported
       const version = m[1];
       if (byVersion.get(version)?.repo && byVersion.get(version).repo !== r.repo) continue; // first repo wins
       const entry = byVersion.get(version) ?? { repo: r.repo, version, date: null, prerelease: false, notes: [], assets: [], updates: 0 };
       if (!entry.date || r.published_at > entry.date) entry.date = r.published_at;
       entry.prerelease = entry.prerelease || r.prerelease;
-      entry.notes.push({ label: { windows: 'Windows', macos: 'macOS', ubuntu: 'Ubuntu' }[m[2]] ?? 'All platforms', url: r.html_url });
+      entry.notes.push({ label: { windows: 'Windows', ubuntu: 'Ubuntu' }[m[2]] ?? 'All platforms', url: r.html_url });
       for (const a of r.assets) {
         const c = classify(a.name);
         if (c) entry.assets.push({ name: a.name, size: a.size, url: a.browser_download_url, downloads: a.download_count || 0, sha: (a.digest || '').replace(/^sha256:/, ''), ...c });
-        // macOS in-app updates fetch a separate .app.tar.gz; count it, but don't list it.
-        else if (/\.app\.tar\.gz$/i.test(a.name)) entry.updates += a.download_count || 0;
       }
       byVersion.set(version, entry);
     }
@@ -178,26 +156,38 @@
   let userArch = /aarch64|arm64/i.test(ua) ? 'arm64' : userOS === 'mac' ? 'arm64' : 'x64';
   if (userOS === 'mac' && !isPhone) { try { const gl = document.createElement('canvas').getContext('webgl'); const dbg = gl && gl.getExtension('WEBGL_debug_renderer_info'); const r = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : ''; if (/Intel/i.test(r)) userArch = 'x64'; } catch { /* keep default */ } }
   const onMac = userOS === 'mac';
-  if (onMac) userOS = 'linux'; // no macOS builds since 0.2.0: show Linux, explain below
+  if (onMac) userOS = 'linux'; // macOS is not supported: show Linux, explain below
   const archReady = navigator.userAgentData?.getHighEntropyValues?.(['architecture', 'bitness']).then((v) => { if (v.architecture === 'arm') userArch = 'arm64'; else if (v.architecture === 'x86') userArch = 'x64'; }).catch(() => {}) ?? Promise.resolve();
 
   const fmtSize = (b) => (b == null ? '' : b > 1e6 ? (b / 1048576).toFixed(1) + ' MB' : (b / 1024).toFixed(0) + ' KB');
   const fmtDate = (d) => (d ? new Date(d).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '');
   function pick(assets, os) {
     const list = assets.filter((a) => a.os === os);
-    const pref = { mac: ['dmg'], win: ['exe', 'msi'], linux: ['deb', 'appimage', 'rpm'] }[os];
-    const arch = os === userOS ? userArch : os === 'mac' ? 'arm64' : 'x64';
+    const pref = { win: ['exe', 'msi'], linux: ['deb', 'appimage', 'rpm'] }[os];
+    const arch = os === userOS ? userArch : 'x64';
     for (const k of pref) { const m = list.find((a) => a.kind === k && a.arch === arch) || list.find((a) => a.kind === k && a.arch === 'x64') || list.find((a) => a.kind === k); if (m) return m; }
     return list[0];
   }
   const INSTALL = {
-    dmg: (a) => [`Open <b>${esc(a.name)}</b> and drag the app into <b>Applications</b>.`, 'Launch it and click <b>Allow</b> when macOS asks for the microphone.', 'If macOS blocks the first launch: <b>System Settings → Privacy &amp; Security → Open Anyway</b>.'],
     exe: (a) => [`Run <b>${esc(a.name)}</b> — it installs in seconds.`, 'If SmartScreen appears, choose <b>More info → Run anyway</b>.', 'Record your first meeting. Transcription is built in.'],
     msi: (a) => [`Double-click <b>${esc(a.name)}</b> (ideal for managed / Intune deployments).`, { code: `msiexec /i "${a.name}" /qn`, note: 'Silent install for IT:' }],
     appimage: (a) => ['Make it executable and run it — no install needed.', { code: `chmod +x ${a.name} && ./${a.name}` }],
     deb: (a) => [`Double-click <b>${esc(a.name)}</b> and choose <b>Install</b>.`, { code: `sudo apt install ./${a.name}`, note: 'Or from a terminal:' }],
     rpm: (a) => ['Install with dnf:', { code: `sudo dnf install ./${a.name}` }],
   };
+  // One-line installers served by this site (install.sh / install.ps1); see /docs#install-script.
+  const ONE_LINE = {
+    linux: { lead: 'Or install from a terminal (Linux):', cmd: 'curl -fsSL https://transcript.sierock.com/install.sh | sh' },
+    win: { lead: 'Or install from PowerShell (Windows):', cmd: 'irm https://transcript.sierock.com/install.ps1 | iex' },
+  };
+  // The hero's one-line install follows the visitor's system (Windows → PowerShell; Linux, Mac, phones → the Linux script).
+  if ($('#heroInstallCmd')) {
+    const one = ONE_LINE[userOS === 'win' && !isPhone ? 'win' : 'linux'];
+    const [run, pipe] = one.cmd.split(' | '); // keep "| sh" / "| iex" together when the line wraps
+    const win = userOS === 'win' && !isPhone;
+    $('#heroInstallCmd').innerHTML = `<span class="p" aria-hidden="true">${win ? '&gt;' : '$'} </span>${esc(run)} <span class="nw">| ${esc(pipe)}</span>`; $('#heroInstallCopy').dataset.copy = one.cmd;
+    $('#heroInstallLead').textContent = win ? 'one-line install · windows powershell' : 'one-line install · linux terminal';
+  }
   const cmdBlock = (c) => `<div class="cmd"><code>${esc(c)}</code><button class="btn btn-sm" data-copy="${esc(c)}" aria-label="Copy command">Copy</button></div>`;
 
   let state = { rels: [], source: 'loading', os: userOS, filter: 'all' };
@@ -216,7 +206,12 @@
   }
 
   function renderPlatform() {
+    if (!$('#osTabs')) return; // installers live on the home page only
     const os = state.os; const meta = OS_META[os]; const rel = latestFor(os);
+    const one = ONE_LINE[os];
+    if (one && $('#oneLineCmd')) {
+      $('#oneLineCmd').textContent = one.cmd; $('#oneLineCopy').dataset.copy = one.cmd; $('#oneLineLead').textContent = one.lead;
+    }
     $$('#osTabs [role=tab]').forEach((t) => {
       const on = t.dataset.os === os; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
       if (t.dataset.os === userOS && !isPhone && !onMac && !$('.you', t)) $('b', t).insertAdjacentHTML('beforeend', '<i class="you">you</i>');
@@ -245,15 +240,14 @@
     const s = a ? (INSTALL[a.kind] || (() => []))(a) : [];
     steps.hidden = !s.length;
     steps.innerHTML = `<h3>Install</h3><ol>${s.map((x) => `<li><div>${typeof x === 'string' ? x : `${x.note ? esc(x.note) : ''}${cmdBlock(x.code)}`}</div></li>`).join('')}</ol>`;
-    $('#shaCmd').textContent = os === 'win' ? 'certutil -hashfile <file> SHA256' : 'sha256sum <file>';
   }
 
   // Public total from GitHub's per-file download_count, summed over every
   // installer of every release plus in-app updates. Windows and the AppImage
-  // update by re-downloading the installer itself; macOS uses its .app.tar.gz.
+  // update by re-downloading the installer itself.
   // Update checks (latest.json) and signatures (.sig) are not counted.
   function renderCounter() {
-    const box = $('#dlCounter');
+    const box = $('#dlCounter'); if (!box) return;
     if (!state.rels.length) { box.hidden = true; return; }
     const total = state.rels.reduce((n, r) => n + r.updates + r.assets.reduce((m, a) => m + a.downloads, 0), 0);
     $('#dlCount').textContent = total.toLocaleString();
@@ -262,13 +256,14 @@
 
   function renderHistory() {
     const f = state.filter;
+    if (!$('#releases')) return;
     if (!state.rels.length) {
       $('#releases').innerHTML = `<p class="status">${state.source === 'loading' ? 'Loading releases from GitHub…' : `Couldn't reach GitHub right now. <a href="${RELEASES_URL}" target="_blank" rel="noopener">See every release on GitHub →</a>`}</p>`;
       return;
     }
     const top = latest();
     $('#releases').innerHTML = state.rels.map((r) => {
-      const assets = r.assets.filter((a) => f === 'all' || a.os === f).sort((a, b) => 'win linux mac'.indexOf(a.os) - 'win linux mac'.indexOf(b.os));
+      const assets = r.assets.filter((a) => f === 'all' || a.os === f).sort((a, b) => 'win linux'.indexOf(a.os) - 'win linux'.indexOf(b.os));
       return `<details class="release" ${r === top ? 'open' : ''}>
         <summary><span class="v">v${esc(r.version)}</span>${r === top ? '<span class="tag h">Latest</span>' : ''}${r.prerelease ? '<span class="tag">Pre-release</span>' : ''}<span class="date">${fmtDate(r.date)}</span><span>${assets.length} binaries</span></summary>
         <div class="matrix-wrap"><table class="matrix"><thead><tr><th>Platform</th><th>Package</th><th>Arch</th><th>File</th><th>Size</th><th><span class="sr-only">Download</span></th></tr></thead><tbody>
@@ -282,38 +277,41 @@
 
   function renderStatus() {
     const rel = latest(); const note = $('#dlNote');
-    $('#relDot').classList.toggle('pending', state.source !== 'live');
+    const text = (sel, t) => { const el = $(sel); if (el) el.textContent = t; };
+    $('#relDot')?.classList.toggle('pending', state.source !== 'live');
     if (rel) {
-      $('#relVer').textContent = 'Latest · v' + rel.version; $('#heroVer').textContent = 'v' + rel.version;
-      $('#relDate').textContent = (rel.date ? `Released ${fmtDate(rel.date)} · ` : '') + 'read live from GitHub Releases.';
-      const prev = stable()[1]; $('#updLine').textContent = prev ? `\nv${prev.version} → v${rel.version}` : '';
+      text('#relVer', 'Latest · v' + rel.version); text('#heroVer', 'v' + rel.version);
+      text('#relDate', (rel.date ? `Released ${fmtDate(rel.date)} · ` : '') + 'read live from GitHub Releases.');
+      const prev = stable()[1]; text('#updLine', prev ? `\nv${prev.version} → v${rel.version}` : '');
     } else {
-      $('#relVer').textContent = 'Latest';
-      $('#relDate').textContent = state.source === 'loading' ? 'Checking GitHub…' : 'On GitHub Releases';
+      text('#relVer', 'Latest');
+      text('#relDate', state.source === 'loading' ? 'Checking GitHub…' : 'On GitHub Releases');
     }
+    text('#shaCmd', userOS === 'win' ? 'certutil -hashfile <file> SHA256' : 'sha256sum <file>');
+    if (note) {
     if (state.source === 'offline') {
       note.hidden = false;
       note.innerHTML = `<b>[!]</b><span>Couldn't reach GitHub for live release data. <a href="${RELEASES_URL}" target="_blank" rel="noopener">Open GitHub Releases</a> for the newest build.</span>`;
     } else if (note.dataset.mac) {
       note.hidden = false;
-      const mac = state.rels.find((r) => r.assets.some((a) => a.os === 'mac'));
-      note.innerHTML = `<b>[!]</b><span>On a Mac? macOS isn't supported right now — there are no macOS builds of 0.2. ${mac ? `The last one is <b>v${esc(mac.version)}</b>, under <a href="#releases-all">all versions</a> below (it won't get updates).` : ''}</span>`;
+      note.innerHTML = '<b>[!]</b><span>On a Mac? Local Transcriber runs on Windows and Linux only — macOS is not supported.</span>';
     } else note.hidden = true;
+    }
     if (isPhone) return; // keep "Download for free" → #download, where the phone note explains
     const r = latestFor(userOS); const a = r && pick(r.assets, userOS);
     if (onMac) return; // keep → #download, where the macOS note explains
     const label = `Download for ${OS_META[userOS].name}`;
-    $('#heroDlText').textContent = label; $('#finalDlText').textContent = label;
+    text('#heroDlText', label); text('#finalDlText', label);
     const href = a ? a.url : state.source === 'loading' ? '#download' : RELEASES_URL;
-    $('#heroDl').href = href; $('#finalDl').href = href;
+    ['#heroDl', '#finalDl'].forEach((sel) => { const el = $(sel); if (el) el.href = href; });
   }
 
-  if (onMac && !isPhone) {
+  if (onMac && !isPhone && $('#dlNote')) {
     $('#dlNote').dataset.mac = '1';
   }
 
   // On a phone there is nothing to install here: say so, and offer to send the link on.
-  if (isPhone) {
+  if (isPhone && $('#phoneNote')) {
     $('#phoneNote').hidden = false;
     $('#shareLink').addEventListener('click', async () => {
       const url = location.origin + location.pathname + '#download';
@@ -323,7 +321,7 @@
   }
 
   $$('#osTabs [role=tab]').forEach((t) => t.addEventListener('click', () => { state.os = t.dataset.os; renderPlatform(); }));
-  $('#osTabs').addEventListener('keydown', (e) => {
+  $('#osTabs')?.addEventListener('keydown', (e) => {
     const order = ['win', 'linux']; const i = order.indexOf(state.os);
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { state.os = order[(i + 1) % 2]; renderPlatform(); $(`#tab-${state.os}`).focus(); e.preventDefault(); }
   });
