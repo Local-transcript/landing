@@ -118,10 +118,12 @@ $ ltc service install            <span class="c"># start the core at login</span
     <section class="win sh-md block srv-first" aria-labelledby="cli3H">
       <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">get ltc</span></div>
       <div class="install">
-        <h3 id="cli3H">Two ways to get it</h3>
+        <h3 id="cli3H">Which installs include it</h3>
         <ol>
-          <li><span><b>Already have the desktop app?</b> It includes the CLI: <code>local-transcribe --cli ls</code>, <code>local-transcribe tui</code> (AppImage: <code>./LocalTranscriber_*.AppImage tui</code>).</span></li>
+          <li><span><b>Linux one-line install, <code>.deb</code> or <code>.rpm</code>:</b> type <code>ltc</code>. The one-line install adds a small launcher, <code>~/.local/bin/ltc</code>; if you already have another <code>ltc</code>, it keeps yours and you use <code>local-transcribe --cli</code>. <a href="#install-script">How to remove it</a>.</span></li>
+          <li><span><b>Windows, or an AppImage you downloaded yourself:</b> the CLI is inside the app, but there is no <code>ltc</code> command yet. AppImage: run the file itself, <code>./LocalTranscriber_*.AppImage --cli ls</code> or <code>./LocalTranscriber_*.AppImage tui</code>. Windows (PowerShell): run it from the app's install folder, <code>&amp; "$env:LOCALAPPDATA\Local Transcribe\local-transcribe.exe" --cli ls</code>; with the MSI that folder is <code>$env:ProgramFiles\Local Transcribe</code>.</span></li>
           <li><span><b>No desktop needed</b> (servers, terminal-only setups): the core packages — <code>ltcd</code>, <code>ltc</code>, the whisper.cpp engine and speaker detection, as <code>.tar.gz</code> / <code>.deb</code> for Linux x64 and ARM64 and a <code>.zip</code> for Windows — on <a href="https://github.com/Local-transcript/core/releases" target="_blank" rel="noopener">Local-transcript/core releases</a>. Or in one line: <code>curl -fsSL https://transcript.sierock.com/install.sh | sh -s -- --core</code> (<a href="#install-script">options</a>).</span></li>
+          <li><span><b>Files with the one-line install or any AppImage:</b> give a full path (<code>ltc export &lt;id&gt; -o ~/notes.md</code>) or use <code>&gt; notes.md</code>; a bare file name after <code>-o</code> or <code>--in</code> fails. Export with <code>e</code> in the terminal UI does not work there yet.</span></li>
         </ol>
       </div>
     </section>
@@ -176,7 +178,7 @@ $ ltc service install            <span class="c"># start the core at login</span
     <section class="win sh-lg block" id="install-script" aria-labelledby="instH">
       <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t"><span id="instH">install from a terminal · install.sh / install.ps1</span></span></div>
       <div class="build-grid">
-<pre class="code"><span class="c"># Linux: AppImage → ~/.local/bin + menu entry (no sudo)</span>
+<pre class="code"><span class="c"># Linux: AppImage + ltc → ~/.local/bin, menu entry (no sudo)</span>
 $ curl -fsSL https://transcript.sierock.com/install.sh | sh
 <span class="c"># other packages, a version, or download only</span>
 $ curl -fsSL https://transcript.sierock.com/install.sh | sh -s -- --deb
@@ -192,7 +194,7 @@ $ ... | sh -s -- --download-only</pre>
 &gt; $env:LT_DOWNLOAD_ONLY = '1'
 <span class="c"># macOS is not supported</span></pre>
       </div>
-      <div class="body srv-foot"><p>Both scripts only talk to GitHub: they find the newest release, download the file, check it against the release's <code>SHA256SUMS.txt</code> and stop if it doesn't match. Read them first if you like: <a href="/install.sh">install.sh</a> · <a href="/install.ps1">install.ps1</a>. <code>--core</code> needs a release of <a href="https://github.com/Local-transcript/core/releases" target="_blank" rel="noopener">the core packages</a>; until there is one, it says so.</p></div>
+      <div class="body srv-foot"><p>Both scripts only talk to GitHub: they find the newest release, download the file, check it against the release's <code>SHA256SUMS.txt</code> and stop if it doesn't match. Read them first if you like: <a href="/install.sh">install.sh</a> · <a href="/install.ps1">install.ps1</a>. <code>--core</code> needs a release of <a href="https://github.com/Local-transcript/core/releases" target="_blank" rel="noopener">the core packages</a>; until there is one, it says so.</p><p>To remove the <code>ltc</code> launcher of the one-line install (this deletes it only if it is ours): <code>grep -q '^# local-transcriber-ltc-launcher (made by install.sh' ~/.local/bin/ltc &amp;&amp; rm ~/.local/bin/ltc</code></p></div>
     </section>
 
     <!-- all binaries, all versions -->

@@ -9,8 +9,18 @@ Since 0.2, Local Transcriber has two parts:
 
 | You have | Run |
 | --- | --- |
-| The desktop app | `local-transcribe --cli <command>` and `local-transcribe tui`. AppImage: `./LocalTranscriber_<ver>_linux_amd64.AppImage --cli ls` |
+| Linux: the one-line install ([[Installation#one-line-install]]), the `.deb` or the `.rpm` | `ltc <command>`, `ltc tui` |
+| An AppImage you downloaded yourself | No `ltc` command yet, run the file itself: `./LocalTranscriber_<ver>_linux_amd64.AppImage --cli <command>`, `./LocalTranscriber_<ver>_linux_amd64.AppImage tui` |
+| Windows | No `ltc` command yet, run it from the app's install folder. PowerShell: `& "$env:LOCALAPPDATA\Local Transcribe\local-transcribe.exe" --cli <command>` (installed with the MSI: `$env:ProgramFiles\Local Transcribe`) |
 | The core packages ([[Installation#command-line-only-no-desktop-app]]) | `ltc <command>`, `ltc tui` |
+
+The one-line install adds a small launcher, `~/.local/bin/ltc`, that hands everything to `local-transcribe --cli`. If you already have another `ltc`, it keeps yours and adds none: use `local-transcribe --cli`. To remove the launcher (this deletes it only if it is ours):
+
+```sh
+grep -q '^# local-transcriber-ltc-launcher (made by install.sh' ~/.local/bin/ltc && rm ~/.local/bin/ltc
+```
+
+**Files with the one-line install or any AppImage:** give a full path (`ltc export <id> -o ~/notes.md`) or use `> notes.md`. A bare file name after `-o` or `--in` fails, and export with `e` in the terminal UI does not work there yet.
 
 `ltc` starts the core when it isn't running. `ltc service install` starts it at login instead (systemd user unit on Linux, a logon task on Windows).
 
