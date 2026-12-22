@@ -7,8 +7,12 @@
 # Downloads the newest release from GitHub (and nothing else), checks it
 # against the release's SHA256SUMS.txt, then installs it:
 #   (default)  the AppImage → ~/.local/bin/local-transcribe, plus a menu entry. No sudo.
-#   --deb      the .deb with apt (sudo)
-#   --rpm      the .rpm with dnf / zypper (sudo)
+#              Also makes the ltc command: ~/.local/bin/ltc, a small launcher for the
+#              command line inside the app. An ltc you already have is left alone.
+#              Remove it by hand (only if it is ours):
+#              grep -q local-transcriber-ltc-launcher ~/.local/bin/ltc && rm ~/.local/bin/ltc
+#   --deb      the .deb with apt (sudo); includes ltc
+#   --rpm      the .rpm with dnf / zypper (sudo); includes ltc
 #   --core     only the background service + command line (ltcd, ltc),
 #              no desktop app → ~/.local/lib/local-transcript-core, ~/.local/bin
 #   --version X.Y.Z   a specific version instead of the newest
@@ -28,7 +32,7 @@ die() { printf 'error: %s\n' "$*" >&2; exit 1; }
 usage() {
   cat <<'USAGE'
 Local Transcriber installer for Linux.
-  curl -fsSL https://transcript.sierock.com/install.sh | sh                  AppImage → ~/.local/bin (no sudo)
+  curl -fsSL https://transcript.sierock.com/install.sh | sh                  AppImage + ltc → ~/.local/bin (no sudo)
   curl -fsSL https://transcript.sierock.com/install.sh | sh -s -- --deb      .deb with apt (sudo)
   ... | sh -s -- --rpm             .rpm with dnf / zypper (sudo)
   ... | sh -s -- --core            only ltcd + ltc (no desktop app), no sudo
@@ -104,7 +108,8 @@ fi
 
 # --- download + verify ---------------------------------------------------
 tmp=$(mktemp -d "${TMPDIR:-/tmp}/local-transcriber.XXXXXX")
-cleanup() { [ "$download_only" = 1 ] || rm -rf "$tmp"; }
+ltc_new=
+cleanup() { [ -z "$ltc_new" ] || rm -f "$ltc_new"; [ "$download_only" = 1 ] || rm -rf "$tmp"; }
 trap cleanup EXIT INT TERM
 
 say "Local Transcriber $ver · $file"
@@ -126,6 +131,52 @@ fi
 as_root() { if [ "$(id -u)" = 0 ]; then "$@"; elif command -v sudo >/dev/null 2>&1; then sudo "$@"; else die "this needs root: run it as root or install sudo"; fi; }
 bindir="$HOME/.local/bin"
 on_path() { case ":$PATH:" in *":$bindir:"*) ;; *) say "Note: $bindir is not on your PATH. Add it, e.g.: echo 'export PATH=\"\$HOME/.local/bin:\$PATH\"' >> ~/.profile" ;; esac; }
+
+# --- the ltc command (AppImage) ------------------------------------------
+# The AppImage holds ltc but puts nothing on the PATH: ~/.local/bin/ltc hands
+# everything to `local-transcribe --cli`. Only a file with this exact line is ours.
+ltc_marker='# local-transcriber-ltc-launcher (made by install.sh, which replaces it on every install)'
+
+real_dir() { (CDPATH='' cd -- "$1" 2>/dev/null && pwd -P); }
+
+# Prints the ltc that is not ours: at $bindir/ltc (any kind, broken links too),
+# or a command in another PATH folder. Prints nothing when there is none.
+foreign_ltc() {
+  if [ -L "$bindir/ltc" ] || [ -e "$bindir/ltc" ]; then
+    if [ -L "$bindir/ltc" ] || [ ! -f "$bindir/ltc" ] || ! grep -qxF "$ltc_marker" "$bindir/ltc" 2>/dev/null; then
+      say "$bindir/ltc"; return
+    fi
+  fi
+  own=$(real_dir "$bindir")
+  rest="$PATH:"
+  while [ -n "$rest" ]; do
+    dir=${rest%%:*}; rest=${rest#*:}
+    [ -n "$dir" ] || dir=.
+    if [ -f "$dir/ltc" ] && [ -x "$dir/ltc" ] && [ "$(real_dir "$dir")" != "$own" ]; then
+      say "$dir/ltc"; return
+    fi
+  done
+}
+
+# Written next to its final place, then renamed: never a half-written launcher.
+make_ltc() {
+  quoted=$(say "$bindir" | sed "s/'/'\\\\''/g")
+  ltc_new="$bindir/.ltc.new.$$"
+  {
+    cat <<EOF
+#!/bin/sh
+$ltc_marker
+bin='$quoted'
+EOF
+    cat <<'EOF'
+if [ ! -f "$bin/local-transcribe" ] || [ ! -x "$bin/local-transcribe" ]; then
+  printf '%s\n' "ltc: Local Transcriber is not at $bin/local-transcribe. Reinstall it: curl -fsSL https://transcript.sierock.com/install.sh | sh   (or remove this launcher: $bin/ltc)" >&2
+  exit 127
+fi
+exec "$bin/local-transcribe" --cli "$@"
+EOF
+  } > "$ltc_new" && chmod 0755 "$ltc_new" && mv -f "$ltc_new" "$bindir/ltc"
+}
 
 # --- install -------------------------------------------------------------
 case "$kind" in
@@ -151,8 +202,18 @@ EOF
     if ! { command -v ldconfig >/dev/null 2>&1 && ldconfig -p 2>/dev/null | grep -q 'libfuse\.so\.2'; } && [ ! -e /usr/lib/libfuse.so.2 ] && [ ! -e /usr/lib64/libfuse.so.2 ]; then
       say "Note: AppImages need FUSE 2 (Ubuntu/Debian: sudo apt install libfuse2t64 — or libfuse2 on older releases). Or re-run with --deb / --rpm."
     fi
+    cli="local-transcribe --cli --help"
+    other=$(foreign_ltc)
+    if [ -n "$other" ]; then
+      say "Note: you already have another ltc: $other. It was kept, and no ltc launcher was made. Use local-transcribe --cli instead."
+    elif make_ltc; then
+      say "[x] Installed $bindir/ltc (command line)"
+      cli="ltc --help"
+    else
+      say "Note: couldn't write $bindir/ltc. Use local-transcribe --cli instead."
+    fi
     on_path
-    say "Start it from your app menu, or run: local-transcribe   (command line: local-transcribe --cli --help)"
+    say "Start it from your app menu, or run: local-transcribe   (command line: $cli)"
     ;;
   deb)
     if command -v apt-get >/dev/null 2>&1; then as_root apt-get install -y "$tmp/$file"
