@@ -9,8 +9,15 @@ Since 0.2, Local Transcriber has two parts:
 
 | You have | Run |
 | --- | --- |
-| The desktop app | `local-transcribe --cli <command>` and `local-transcribe tui`. AppImage: `./LocalTranscriber_<ver>_linux_amd64.AppImage --cli ls` |
+| Linux: the one-line install ([[Installation#one-line-install]]), the `.deb` or the `.rpm` | `ltc <command>`, `ltc tui` |
+| Windows, or an AppImage you downloaded yourself | No `ltc` command yet: `local-transcribe --cli <command>` and `local-transcribe tui`. AppImage: `./LocalTranscriber_<ver>_linux_amd64.AppImage --cli ls` |
 | The core packages ([[Installation#command-line-only-no-desktop-app]]) | `ltc <command>`, `ltc tui` |
+
+The one-line install adds a small launcher, `~/.local/bin/ltc`, that hands everything to `local-transcribe --cli`. If you already have another `ltc`, it keeps yours and adds none: use `local-transcribe --cli`. To remove the launcher (this deletes it only if it is ours):
+
+```sh
+grep -q local-transcriber-ltc-launcher ~/.local/bin/ltc && rm ~/.local/bin/ltc
+```
 
 `ltc` starts the core when it isn't running. `ltc service install` starts it at login instead (systemd user unit on Linux, a logon task on Windows).
 

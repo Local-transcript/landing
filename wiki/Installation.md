@@ -9,7 +9,7 @@ Local Transcriber is free and needs no account. Download it from the **Download*
 ## One-line install
 
 ```sh
-# Linux: AppImage → ~/.local/bin + a menu entry, no sudo
+# Linux: AppImage + ltc → ~/.local/bin, a menu entry, no sudo
 curl -fsSL https://transcript.sierock.com/install.sh | sh
 # or: … | sh -s -- --deb   (--rpm, --core, --version 0.2.0, --download-only)
 ```
@@ -20,7 +20,9 @@ irm https://transcript.sierock.com/install.ps1 | iex
 # options, set before running: $env:LT_INSTALL = 'msi' | 'core'; $env:LT_VERSION = '0.2.0'; $env:LT_DOWNLOAD_ONLY = '1'
 ```
 
-Both scripts only talk to GitHub. They download the newest release, check it against the release's `SHA256SUMS.txt`, and stop without installing anything if it doesn't match. `--core` / `'core'` installs only `ltcd` + `ltc` (see [Command line only](#command-line-only-no-desktop-app)) and needs a release of the core packages. The steps below do the same by hand.
+Both scripts only talk to GitHub. They download the newest release, check it against the release's `SHA256SUMS.txt`, and stop without installing anything if it doesn't match. `--core` / `'core'` installs only `ltcd` + `ltc` (see [Command line only](#command-line-only-no-desktop-app)) and needs a release of the core packages. The steps below install the app by hand.
+
+**The `ltc` command:** the Linux one-line install, the `.deb` and the `.rpm` give you `ltc` in the terminal. Windows and an AppImage you downloaded yourself don't yet; there it is `local-transcribe --cli`. An `ltc` you already had is kept. See [[Command Line]], also for removing the launcher.
 
 ## System requirements
 
