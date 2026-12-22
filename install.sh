@@ -10,7 +10,7 @@
 #              Also makes the ltc command: ~/.local/bin/ltc, a small launcher for the
 #              command line inside the app. An ltc you already have is left alone.
 #              Remove it by hand (only if it is ours):
-#              grep -q local-transcriber-ltc-launcher ~/.local/bin/ltc && rm ~/.local/bin/ltc
+#              grep -q '^# local-transcriber-ltc-launcher (made by install.sh' ~/.local/bin/ltc && rm ~/.local/bin/ltc
 #   --deb      the .deb with apt (sudo); includes ltc
 #   --rpm      the .rpm with dnf / zypper (sudo); includes ltc
 #   --core     only the background service + command line (ltcd, ltc),
@@ -130,7 +130,7 @@ fi
 
 as_root() { if [ "$(id -u)" = 0 ]; then "$@"; elif command -v sudo >/dev/null 2>&1; then sudo "$@"; else die "this needs root: run it as root or install sudo"; fi; }
 bindir="$HOME/.local/bin"
-on_path() { case ":$PATH:" in *":$bindir:"*) ;; *) say "Note: $bindir is not on your PATH. Add it, e.g.: echo 'export PATH=\"\$HOME/.local/bin:\$PATH\"' >> ~/.profile" ;; esac; }
+on_path() { case ":$PATH:" in *":$bindir:"*) ;; *) say "Note: $bindir is not on your PATH. Add it, then log out and back in. For example: echo 'export PATH=\"\$HOME/.local/bin:\$PATH\"' >> ~/.profile" ;; esac; }
 
 # --- the ltc command (AppImage) ------------------------------------------
 # The AppImage holds ltc but puts nothing on the PATH: ~/.local/bin/ltc hands
@@ -139,21 +139,20 @@ ltc_marker='# local-transcriber-ltc-launcher (made by install.sh, which replaces
 
 real_dir() { (CDPATH='' cd -- "$1" 2>/dev/null && pwd -P); }
 
-# Prints the ltc that is not ours: at $bindir/ltc (any kind, broken links too),
-# or a command in another PATH folder. Prints nothing when there is none.
-foreign_ltc() {
-  if [ -L "$bindir/ltc" ] || [ -e "$bindir/ltc" ]; then
-    if [ -L "$bindir/ltc" ] || [ ! -f "$bindir/ltc" ] || ! grep -qxF "$ltc_marker" "$bindir/ltc" 2>/dev/null; then
-      say "$bindir/ltc"; return
-    fi
-  fi
+# True when $bindir/ltc is ours. A link never is.
+our_ltc() { [ ! -L "$bindir/ltc" ] && [ -f "$bindir/ltc" ] && grep -qxF "$ltc_marker" "$bindir/ltc" 2>/dev/null; }
+
+# Sets $other to a runnable ltc in another PATH folder (empty: none), and
+# $first to 1 when $bindir comes before it on the PATH.
+find_other_ltc() {
+  other=; first=0
   own=$(real_dir "$bindir")
   rest="$PATH:"
   while [ -n "$rest" ]; do
     dir=${rest%%:*}; rest=${rest#*:}
     [ -n "$dir" ] || dir=.
-    if [ -f "$dir/ltc" ] && [ -x "$dir/ltc" ] && [ "$(real_dir "$dir")" != "$own" ]; then
-      say "$dir/ltc"; return
+    if [ "$(real_dir "$dir")" = "$own" ]; then first=1
+    elif [ -f "$dir/ltc" ] && [ -x "$dir/ltc" ]; then other="$dir/ltc"; return
     fi
   done
 }
@@ -203,12 +202,17 @@ EOF
       say "Note: AppImages need FUSE 2 (Ubuntu/Debian: sudo apt install libfuse2t64 — or libfuse2 on older releases). Or re-run with --deb / --rpm."
     fi
     cli="local-transcribe --cli --help"
-    other=$(foreign_ltc)
-    if [ -n "$other" ]; then
+    find_other_ltc
+    if our_ltc; then mine=1; else mine=0; fi
+    if [ "$mine" = 0 ] && { [ -L "$bindir/ltc" ] || [ -e "$bindir/ltc" ]; }; then other="$bindir/ltc"; fi
+    if [ "$mine" = 0 ] && [ -n "$other" ]; then
       say "Note: you already have another ltc: $other. It was kept, and no ltc launcher was made. Use local-transcribe --cli instead."
     elif make_ltc; then
       say "[x] Installed $bindir/ltc (command line)"
-      cli="ltc --help"
+      if [ -n "$other" ]; then
+        say "Note: you also have another ltc: $other. It was kept. The first folder on your PATH wins."
+      fi
+      if [ -z "$other" ] || [ "$first" = 1 ]; then cli="ltc --help"; fi
     else
       say "Note: couldn't write $bindir/ltc. Use local-transcribe --cli instead."
     fi
