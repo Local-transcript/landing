@@ -22,7 +22,7 @@ irm https://transcript.sierock.com/install.ps1 | iex
 
 Both scripts only talk to GitHub. They download the newest release, check it against the release's `SHA256SUMS.txt`, and stop without installing anything if it doesn't match. `--core` / `'core'` installs only `ltcd` + `ltc` (see [Command line only](#command-line-only-no-desktop-app)) and needs a release of the core packages. The steps below install the app by hand.
 
-**The `ltc` command:** the Linux one-line install, the `.deb` and the `.rpm` give you `ltc` in the terminal. Windows and an AppImage you downloaded yourself don't yet; there it is `local-transcribe --cli`. An `ltc` you already had is kept. See [[Command Line]], also for removing the launcher.
+**The `ltc` command:** the Linux one-line install, the `.deb` and the `.rpm` give you `ltc` in the terminal. An AppImage you downloaded yourself doesn't yet: run the file itself, `./LocalTranscriber_<ver>_linux_amd64.AppImage --cli ls`. Windows doesn't yet either: run `local-transcribe.exe --cli ls` from the app's install folder (`%LOCALAPPDATA%\Local Transcribe`, or `%ProgramFiles%\Local Transcribe` with the MSI). An `ltc` you already had is kept. See [[Command Line]], also for removing the launcher.
 
 ## System requirements
 
