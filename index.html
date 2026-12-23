@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Local Transcriber — private, on-device meeting transcription</title>
-  <meta name="description" content="Record any meeting, transcribe it with whisper.cpp or Parakeet on your own computer, and summarize it with a local LLM. A desktop app, a command line and a terminal UI. Your audio never leaves your machine. Free for Windows and Linux.">
+  <meta name="description" content="Record any meeting, transcribe it with whisper.cpp or Parakeet on your own computer, and summarize it with a local LLM. A desktop app, a command line and a terminal UI. Audio stays on your computer unless you set up your own transcription server. Free for Windows and Linux.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="assets/logo.svg?v=3" type="image/svg+xml">
   <link rel="canonical" href="https://transcript.sierock.com/">
   <meta name="google-site-verification" content="YS9kSE-crBoOUmGSIzmvV2GHFn5QhtA5LWs3dr0jTIc">
-  <meta property="og:title" content="Local Transcriber — every meeting, every word, on your device">
+  <meta property="og:title" content="Local Transcriber — every meeting, every word, on your device by default">
   <meta property="og:description" content="Private meeting recorder with on-device transcription and local AI summaries — desktop app, CLI and terminal UI. Windows · Linux.">
-  <meta property="og:image" content="https://transcript.sierock.com/assets/og-image.jpg?v=3">
+  <meta property="og:image" content="https://transcript.sierock.com/assets/og-image.jpg?v=4">
   <meta property="og:url" content="https://transcript.sierock.com/">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
@@ -33,7 +33,7 @@
     "priceCurrency": "USD"
   },
   "license": "https://github.com/Local-transcript/ui/blob/main/LICENSE",
-  "image": "https://transcript.sierock.com/assets/og-image.jpg",
+  "image": "https://transcript.sierock.com/assets/og-image.jpg?v=4",
   "sameAs": "https://github.com/Local-transcript",
   "author": {
     "@type": "Person",
@@ -73,8 +73,8 @@
     <h1 class="mega reveal"><span>Every meeting.</span><span>Every word.</span></h1>
     <div class="hero-row">
       <div class="hero-copy">
-        <p class="kicker">Never leaves your machine.</p>
-        <p class="lede">Local Transcriber records your calls, transcribes them with whisper.cpp or Parakeet on your own computer, and turns them into summaries your team can use — from the desktop app or your terminal. No account. No cloud. No uploads.</p>
+        <p class="kicker">On your computer by default.</p>
+        <p class="lede">Local Transcriber records your calls, transcribes them with whisper.cpp or Parakeet on your own computer, and turns them into summaries your team can use — from the desktop app or your terminal. No account. No cloud needed. Audio stays on your computer unless you set up your own transcription server.</p>
         <div class="ctas">
           <a class="go sh-md" href="#download" id="heroDl">↓ <span id="heroDlText">Download for free</span></a>
           <a class="go light sh-md" href="/docs">Read the docs →</a>
@@ -101,7 +101,7 @@
 <pre class="code"><span class="s">00:04</span>  Let's lock the Q3 roadmap…
 <span class="s">00:11</span>  Offline mode is done.
 <span class="s">00:19</span>  And it stays on-device?
-<span class="s">00:23</span>  Every byte. Nothing uploads.</pre>
+<span class="s">00:23</span>  By default, yes.</pre>
         </div>
         <div class="win sh-xl float3 w3">
           <div class="bar hot"><span class="dots"><i></i><i></i><i></i></span><span class="t">summary · ollama</span></div>
@@ -123,7 +123,7 @@
     <div class="mods">
       <article class="mod"><span class="no" aria-hidden="true">01</span><div class="txt"><h3>Record — capture both sides</h3><p>Microphone, the computer's sound, or both mixed into one recording. A background service records natively and writes 5-second chunks as you talk — closing the window, or a crash, can't eat your meeting.</p></div>
         <div class="vis" aria-hidden="true"><div class="meters"><span>MIC</span><div class="lvl o" data-bars="1"></div><span>CALL</span><div class="lvl" data-bars="2"></div></div></div></article>
-      <article class="mod"><span class="no" aria-hidden="true">02</span><div class="txt"><h3>Transcribe — on your machine</h3><p>One click (or <code>ltc transcribe</code>) runs whisper.cpp or Parakeet locally, with live progress, cancel and retry. Language is auto-detected, speakers can be told apart offline. Nothing is uploaded.</p></div>
+      <article class="mod"><span class="no" aria-hidden="true">02</span><div class="txt"><h3>Transcribe — local by default</h3><p>By default, one click (or <code>ltc transcribe</code>) runs whisper.cpp or Parakeet locally, with live progress, cancel and retry. Language is auto-detected, speakers can be told apart offline. Audio stays on your computer unless you set up your own transcription server.</p></div>
         <div class="vis" aria-hidden="true"><span><span class="ts">00:04</span> Let's lock the Q3…</span><span><span class="ts">00:11</span> Offline mode is done.</span><span><span class="ts">00:19</span> Stays on-device?</span></div></article>
       <article class="mod"><span class="no" aria-hidden="true">03</span><div class="txt"><h3>Share — summarize &amp; ship</h3><p>A local LLM — or the Claude Code / OpenCode agent you already use — writes the summary, key points and action items. Push it to a GitLab wiki, draft follow-up events for your calendar, or export TXT, Markdown and JSON.</p></div>
         <div class="vis tags" aria-hidden="true"><span class="tag k">→ GitLab wiki</span><span class="tag">→ Calendar</span><span class="tag">→ .txt .md .json</span></div></article>
@@ -155,12 +155,12 @@ Roadmap locked by Friday.</div></div></article>
   <div class="ht" aria-hidden="true"></div>
   <div class="wrap">
     <h2 class="h2" id="privH">Private by architecture, not by promise.</h2>
-    <p class="intro">No account and no server to trust: the core service listens on a local socket only, with no network port. Here is exactly what can leave your machine — and when.</p>
+    <p class="intro">No account and no server of ours to trust: the core service listens on a local socket only, with no network port. Here is exactly what can leave your machine — and when.</p>
     <div class="win ptwin">
       <table class="ptbl">
         <thead><tr><th scope="col">Data</th><th scope="col">What happens</th><th scope="col">Leaves your machine?</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Your audio</th><td>Recorded, stored and transcribed locally.</td><td><span class="tag k">[x] Never</span></td></tr>
+          <tr><th scope="row">Your audio</th><td>Recorded and stored locally. Transcribed locally too, unless you set up your own server for it.</td><td><span class="tag p">Optional</span></td></tr>
           <tr><th scope="row">Transcripts &amp; summaries</th><td>Local by default — with Ollama, even the AI runs on-device.</td><td><span class="tag k">[x] Stays local</span></td></tr>
           <tr><th scope="row">Analytics &amp; telemetry</th><td>None. Not anonymous, not opt-out. None.</td><td><span class="tag k">[x] None</span></td></tr>
           <tr><th scope="row">Updates</th><td>No automatic updates for now: the app never checks on its own. You update by installing the new version from here.</td><td><span class="tag k">[x] None</span></td></tr>
@@ -171,7 +171,7 @@ Roadmap locked by Friday.</div></div></article>
     <div class="zeros">
       <div class="zero"><b>0</b><span>accounts</span></div>
       <div class="zero"><b>0</b><span>servers of ours</span></div>
-      <div class="zero"><b>0</b><span>bytes of audio uploaded</span></div>
+      <div class="zero"><b>0</b><span>bytes of audio sent to us</span></div>
     </div>
     <p class="more">The full details are in the <a href="/privacy">privacy policy</a>.</p>
   </div>
@@ -212,8 +212,8 @@ Roadmap locked by Friday.</div></div></article>
   <div class="wrap">
     <h2 class="h2" id="faqH">FAQ</h2>
     <div class="faq">
-      <details open><summary><span class="q" aria-hidden="true">?</span>Does my audio ever get uploaded?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>No. Recording, storage and transcription all happen on your computer. The only features that send anything over the network are ones you switch on yourself — GitLab sharing, calendar sync or a remote LLM — and they send text, never audio.</p></div></details>
-      <details><summary><span class="q" aria-hidden="true">?</span>Do I need an internet connection?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>Only to download the app and the speech model once. After that, recording, transcription and local summaries work fully offline. The calendar keeps each month on your device too, so it opens instantly and still shows your events offline.</p></div></details>
+      <details open><summary><span class="q" aria-hidden="true">?</span>Does my audio ever get uploaded?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>Only if you set up your own transcription server; it is off until you do. Otherwise recording, storage and transcription all happen on your computer. The only other features that send anything over the network are ones you switch on yourself — GitLab sharing, calendar sync or a remote LLM — and they send text, never audio.</p></div></details>
+      <details><summary><span class="q" aria-hidden="true">?</span>Do I need an internet connection?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>Only to download the app and the speech model once, and for online features you turn on, such as your own transcription server. Without those, recording, transcription and local summaries work fully offline. The calendar keeps each month on your device too, so it opens instantly and still shows your events offline.</p></div></details>
       <details><summary><span class="q" aria-hidden="true">?</span>Can it record Zoom, Meet or Teams calls?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>Yes — choose <b>Mic + Device</b>. The app records the computer's sound directly (Windows loopback, the PulseAudio/PipeWire output monitor on Linux), with no screen-sharing prompt, and mixes it with your mic into one recording. Wear headphones so the mic doesn't pick up the speakers. Turn on speaker detection to label who said what.</p></div></details>
       <details><summary><span class="q" aria-hidden="true">?</span>Is it really free?<span class="tg" aria-hidden="true"></span></summary><div class="a"><p>Yes. Local Transcriber is open source under the MIT license. No tiers, no trial, no account.</p></div></details>
     </div>
@@ -226,7 +226,7 @@ Roadmap locked by Friday.</div></div></article>
   <div class="ht" aria-hidden="true"></div>
   <div class="wrap">
     <p class="mega"><span>Record.</span><span>Transcribe.</span><span>Offline.</span></p>
-    <div class="ctas"><a class="go sh-md" href="#download" id="finalDl">↓ <span id="finalDlText">Download for free</span></a><span>No account. No cloud. No uploads. MIT.</span></div>
+    <div class="ctas"><a class="go sh-md" href="#download" id="finalDl">↓ <span id="finalDlText">Download for free</span></a><span>No account. No cloud needed. Audio on your computer by default. MIT.</span></div>
     <a class="badge" href="https://indieship.app/products/local-transcriber" target="_blank" rel="noopener"><img src="https://indieship.app/badges/local-transcriber.svg?theme=light" alt="Featured on IndieShip" width="260" height="54" loading="lazy" /></a>
   </div>
 </section>
