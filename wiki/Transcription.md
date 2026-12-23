@@ -1,6 +1,6 @@
 # Transcription
 
-Transcription runs **on your computer** with whisper.cpp (built into the app) or with an engine you installed yourself (voxtype, or your own `whisper-cli` build). It's a separate, manual step after recording, and it **never changes the recording**. If it fails, your audio is still safe.
+Transcription runs **on your computer** with whisper.cpp (built into the app) or with an engine you installed yourself (voxtype, or your own `whisper-cli` build), unless you set up [[your own transcription server|Transcription#use-your-own-transcription-server]]. It's a separate, manual step after recording, and it **never changes the recording**. If it fails, your audio is still safe.
 
 ## Transcribe a meeting
 
@@ -65,6 +65,12 @@ The **Desktop engine** card in Settings shows which engine and acceleration are 
 ## Bring your own engine
 
 If `voxtype` or `whisper-cli` is installed on your system, the app finds it and uses it **instead of** the built-in engine. This is useful for GPU builds. Its models are listed automatically.
+
+## Use your own transcription server
+
+Optional, in app 0.2.0 and newer, and off until you set it up. In **Settings → Models → Transcription server (Open WebUI)**, tick **Use the transcription server**, enter the **Server address** (and the **API key** if your server needs one), then click **Save server settings**. **Test connection** sends one second of silence.
+
+While it is on, **Transcribe** sends the recording's speech (WAV pieces, silence left out) to that server, so the audio leaves your computer. This also happens after each recording if **Transcribe after recording** is on. Live transcription still runs on your computer.
 
 ## Live transcription
 

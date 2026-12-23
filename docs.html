@@ -56,7 +56,7 @@
   <div class="wrap">
     <h1 class="mega" id="docsH"><span>Docs.</span></h1>
     <p class="lede">Everything that didn't fit on the <a href="/">home page</a>: every feature, the command line, all versions, building from source and self-hosting. The step-by-step user manual, with screenshots, is in the <a href="https://github.com/Local-transcript/landing/wiki" target="_blank" rel="noopener">wiki</a>.</p>
-    <nav aria-label="On this page"><ul class="tags toc"><li><a class="tag" href="#more">More features</a></li><li><a class="tag" href="#cli">Terminal: ltc + TUI</a></li><li><a class="tag" href="#yours">Make it yours</a></li><li><a class="tag" href="#install-script">One-line install</a></li><li><a class="tag" href="#releases-all">All versions</a></li><li><a class="tag" href="#build">Build from source</a></li><li><a class="tag" href="#server">Self-host</a></li><li><a class="tag" href="#faq">FAQ</a></li></ul></nav>
+    <nav aria-label="On this page"><ul class="tags toc"><li><a class="tag" href="#more">More features</a></li><li><a class="tag" href="#cli">Terminal: ltc + TUI</a></li><li><a class="tag" href="#chat">Agent chat</a></li><li><a class="tag" href="#yours">Make it yours</a></li><li><a class="tag" href="#install-script">One-line install</a></li><li><a class="tag" href="#releases-all">All versions</a></li><li><a class="tag" href="#build">Build from source</a></li><li><a class="tag" href="#server">Self-host</a></li><li><a class="tag" href="#faq">FAQ</a></li></ul></nav>
   </div>
 </section>
 
@@ -125,6 +125,26 @@ $ ltc service install            <span class="c"># start the core at login</span
         </ol>
       </div>
     </section>
+  </div>
+</section>
+
+<!-- ============ AGENT CHAT ============ -->
+<section id="chat" class="sec dotted" aria-labelledby="chatH">
+  <div class="wrap">
+    <h2 class="h2" id="chatH">Chat with your own agent.</h2>
+    <p class="intro">Connect the Claude Code you already have and write to it from the app. It is off until you connect it. Chat comes in versions newer than 0.2.0.</p>
+    <section class="win sh-md srv-first" aria-labelledby="chat1H">
+      <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">chat · claude code</span></div>
+      <div class="install">
+        <h3 id="chat1H">Three steps</h3>
+        <ol>
+          <li><span>Install <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">Claude Code</a> and sign in with your own Claude account.</span></li>
+          <li><span>Click <b>Chat</b> in the app, read where your messages go, then click <b>Connect Claude Code</b>.</span></li>
+          <li><span>Write. In a terminal, the same works with <code>ltc agent</code>.</span></li>
+        </ol>
+      </div>
+    </section>
+    <p class="more">It only chats: it cannot see your meetings, run commands, touch files or use the web. Your messages go to Anthropic through your account, and each one is noted in the network log. Details, and what to do when Chat is refused: <a href="https://github.com/Local-transcript/landing/wiki/Agent-Chat" target="_blank" rel="noopener">Agent Chat in the wiki</a>.</p>
   </div>
 </section>
 
