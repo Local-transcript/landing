@@ -3,13 +3,13 @@
 ![FAQ on the website](images/landing-faq.png)
 
 **Does my audio ever get uploaded?**
-No. Recording, storage and transcription all happen on your computer. The features that send your content online are ones you turn on yourself (GitLab sharing, calendar sync, a remote LLM or [[Agent Chat]]), and these send text, never audio. See [[Privacy]].
+Only if you set up a transcription server. Audio stays on your computer unless you do: the [[transcription server|Transcription#use-your-own-transcription-server]] is off until you choose it. The other features that send your content online (GitLab sharing, calendar sync, a remote LLM or [[Agent Chat]]) send text, not audio, and Chat itself never sends audio. See [[Privacy]].
 
 **Do I need to install anything else?**
 No. whisper.cpp ships inside the app. The first time you transcribe, it downloads a speech model once (about 550 MB). Power users can plug in their own GPU engine (voxtype or a whisper.cpp build).
 
 **Do I need an internet connection?**
-To download the app and the speech model once, and for online features such as [[Agent Chat]]. Without them, recording, transcription and local summaries work fully offline. The calendar keeps each month on your device too.
+To download the app and the speech model once, and for online features such as [[Agent Chat]] or a transcription server you set up. Without them, recording, transcription and local summaries work fully offline. The calendar keeps each month on your device too.
 
 **How do I update?**
 Install the new version over the old one: run the one-line install again, or download it from the website. Automatic updates are off for now. See [[Updates]].

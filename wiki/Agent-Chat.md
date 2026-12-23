@@ -23,7 +23,7 @@ Signing in with an API key, another server or a cloud provider is not supported.
 | **Start a new chat** | Click **New chat**. |
 | **Open an earlier chat** | Click **Chats** and pick one. |
 | **Delete a chat** | Click **Chats**, then **Delete** next to it, then **Delete chat**. |
-| **Disconnect** | Click **Disconnect**. A running reply stops and your chats stay. You can read them again after you connect. |
+| **Disconnect** | Click **Disconnect**. A running reply stops and your chats stay. The app shows them again after you connect, or right away while [[Chat is refused|Agent-Chat#when-chat-is-refused]]. `ltc agent chats` lists them at any time. |
 
 Replies are shown as plain text. One reply is written at a time.
 
