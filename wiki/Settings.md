@@ -2,6 +2,8 @@
 
 Open **Settings** from the sidebar. It has six tabs. **Done** takes you back to your meetings.
 
+> [[Agent Chat]] has no settings here: you connect and disconnect it in the Chat panel. In versions that have Chat, its messages are listed under **Settings → Storage & privacy → Network activity**.
+
 ## Models
 
 ![Settings → Models](images/app-settings-models.png)
