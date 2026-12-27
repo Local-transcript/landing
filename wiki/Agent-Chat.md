@@ -1,6 +1,6 @@
 # Agent Chat
 
-**Chat** lets you write to your own Claude Code from inside Local Transcriber. It is off until you connect it, and it can only chat: it does not see your meetings.
+**Chat** lets you write to your own Claude Code from inside Local Transcriber. It is off until you connect it, and it answers you, and, only if you allow it, can change how the app looks. It does not see your meetings.
 
 > Chat needs a version of the app (or of the core packages) that has it. Versions up to 0.2.0 do not.
 
@@ -53,18 +53,21 @@ ltc agent disconnect
 
 It can answer questions, explain, and draft or rewrite text you give it.
 
+**Look changes** are off until you allow them: Chat asks once (**Allow look changes** or **No**), and you can switch it any time in **Settings → Chat → Look changes → Let Claude Code change the look**. Switched on, Claude Code can change colours, corners, fonts and similar, and you can undo each change. Switched off, your saved looks and the look you have now stay as they are.
+
 It cannot:
 
 - run commands, or read or change files,
 - see your meetings, recordings, transcripts, summaries or settings (paste the text you want help with),
 - use the web,
-- change how the app looks. You can do that yourself in **Settings → Appearance**.
+- start recordings, or read your calendar.
 
 If a reply tries to use anything other than text, such as a web search, it is stopped and marked as failed. This acts after Claude Code reports it, so it does not prove that nothing was sent.
 
 ## Where your messages go
 
 - Each message you send goes to **Anthropic** (`api.anthropic.com`) through your own Claude account. Nothing goes until you send.
+- With **Look changes** on, the current look and the names of your saved looks are sent along with your messages.
 - Claude Code adds basic details, such as the chat folder's full path (it normally contains your computer user name), the system version, the date, a device id and a note identifying your account.
 - If a company manages Claude Code, its rules still apply and it can see your messages.
 - Chats are stored on your computer. Claude Code keeps its own copy too; deleting a chat removes that copy where possible, and tells you if it could not. What Anthropic keeps is up to your Claude account's terms.
