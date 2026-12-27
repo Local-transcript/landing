@@ -1,6 +1,6 @@
 # Agent Chat
 
-**Chat** lets you write to your own Claude Code from inside Local Transcriber. It is off until you connect it, and it answers you, and, only if you allow it, can change how the app looks. It does not see your meetings.
+**Chat** lets you write to your own Claude Code from inside Local Transcriber. It is off until you connect it, and it answers you, and, with look changes on, can change how the app looks. It does not see your meetings.
 
 > Chat needs a version of the app (or of the core packages) that has it. Versions up to 0.2.0 do not.
 
@@ -53,7 +53,7 @@ ltc agent disconnect
 
 It can answer questions, explain, and draft or rewrite text you give it.
 
-**Look changes** are off until you allow them: Chat asks once (**Allow look changes** or **No**), and you can switch it any time in **Settings → Chat → Look changes → Let Claude Code change the look**. Switched on, Claude Code can change colours, corners, fonts and similar, and you can undo each change. Switched off, your saved looks and the look you have now stay as they are.
+In the app, clicking **Connect** also allows **look changes**; the Connect notice says so. (If you connected before that notice mentioned them, Chat asks once instead: **Allow look changes** or **No**. If you switched them off, they stay off until you switch them on.) You can switch them on or off any time in **Settings → Chat → Look changes → Let Claude Code change the look**. Switched on, Claude Code can change colours, corners, fonts and similar, and you can undo each change. Switched off, your saved looks and the look you have now stay as they are.
 
 It cannot:
 

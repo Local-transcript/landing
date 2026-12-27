@@ -15,7 +15,7 @@ The app connects to the network **only when you do something that needs it**:
 | Transcription server (app 0.2.0 and newer) | Off until you set it up. Then when you click **Transcribe**, after each recording if **Transcribe after recording** is on, or when you click **Test connection** | The server you set up (Open WebUI). It gets the **recording's speech** as WAV audio, silence left out. The test sends one second of silence. |
 | GitLab sharing | You click **Upload**, **Test connection** or create issues | Your GitLab server |
 | Company calendar | You open Calendar, test, detect or approve an event | Your calendar server |
-| Agent chat (newer than 0.2.0) | Only when you send a message, after you connect | Anthropic, through your own Claude account. The **message you write**, plus basic details Claude Code adds. With **Look changes** on (off until you allow it), also the current look and the names of your saved looks. Your meetings are not shared. See [[Agent Chat#where-your-messages-go]]. |
+| Agent chat (newer than 0.2.0) | Only when you send a message, after you connect | Anthropic, through your own Claude account. The **message you write**, plus basic details Claude Code adds. In the app, **Connect** also allows **Look changes**; with them on (you can switch them off in Settings → Chat), also the current look and the names of your saved looks. Your meetings are not shared. See [[Agent Chat#where-your-messages-go]]. |
 | LLM summary | You click **Summarize**. Ollama stays local; API / Open WebUI / OpenCode / Claude Code send the **transcript text** to that provider. | The endpoint you configured |
 
 **Audio stays on your computer unless you set up a transcription server.** The other integrations send text only, and Chat itself never sends audio.
