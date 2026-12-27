@@ -2,7 +2,7 @@
 
 ![Local Transcriber landing page](images/landing-hero.png)
 
-**Local Transcriber** is a free, open-source (MIT) desktop app for Windows and Linux, with a command line and terminal UI (`ltc`). It records your meetings, transcribes them **on your own computer** with whisper.cpp or Parakeet, and can summarize them with a local AI. Your audio never leaves your machine. You don't need an account, and nothing goes to the cloud.
+**Local Transcriber** is a free, open-source (MIT) desktop app for Windows and Linux, with a command line and terminal UI (`ltc`). It records your meetings, transcribes them **on your own computer** (by default) with whisper.cpp or Parakeet, and can summarize them with a local AI. Audio stays on your computer unless you set up a [[transcription server|Transcription#use-your-own-transcription-server]], and you don't need an account to record or transcribe. Text goes online only when you use a feature that needs it, such as [[Agent Chat]] with your own Claude account.
 
 This wiki covers two things:
 
@@ -32,6 +32,7 @@ The source lives in the [Local-transcript](https://github.com/Local-transcript) 
 13. [[Privacy]]: exactly what can leave your computer, and when
 14. [[Troubleshooting]]
 15. [[FAQ]]
+16. [[Agent Chat]]: write to your own Claude Code from the app
 
 ## Website guide
 

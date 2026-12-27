@@ -39,6 +39,13 @@
 | **GitLab: 401 / 403** | The token needs the `api` scope and access to the project. Check the instance URL for self-hosted GitLab. |
 | **Calendar: can't find the server** | Try **Detect from server**, **Find in Thunderbird** or **Use SOGo address**, or paste the full calendar collection URL. |
 
+## Chat
+
+| Problem | Fix |
+| --- | --- |
+| **Chat says it is off and names a file** | A Claude Code settings file blocks it. See [[Agent Chat#when-chat-is-refused]]. |
+| **Claude Code not found, too old or not signed in** | See [[Agent Chat#other-messages]]. |
+
 ## Data
 
 | Problem | Fix |

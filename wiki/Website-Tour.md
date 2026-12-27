@@ -36,7 +36,7 @@ Brand and accent swatches (plus a custom colour) recolour the whole page and the
 
 ![Privacy](images/landing-privacy.png)
 
-A table of exactly what can leave the user's computer, and when, plus "0 accounts · 0 servers of ours · 0 bytes of audio uploaded". Details: [[Privacy]].
+A table of exactly what can leave the user's computer, and when, plus "0 accounts · 0 servers of ours · 0 bytes of audio uploaded". One exception: if you set up the optional transcription server, the speech in your audio is sent to it. Details: [[Privacy]].
 
 ## Download
 

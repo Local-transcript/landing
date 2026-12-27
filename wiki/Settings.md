@@ -2,6 +2,8 @@
 
 Open **Settings** from the sidebar. It has six tabs. **Done** takes you back to your meetings.
 
+> [[Agent Chat]] has no settings here: you connect and disconnect it in the Chat panel. In versions that have Chat, its messages are listed under **Settings → Storage & privacy → Network activity**.
+
 ## Models
 
 ![Settings → Models](images/app-settings-models.png)
@@ -12,6 +14,7 @@ Open **Settings** from the sidebar. It has six tabs. **Done** takes you back to 
 | **Transcribe after recording** | Optional (desktop). Transcribes each recording as soon as it stops. |
 | **Live transcription** | Shows text while you record, using a small on-device model |
 | **GPU acceleration** | Linux / voxtype: one-click enable for Vulkan/CUDA (may ask for your password) |
+| **Transcription server (Open WebUI)** | Optional, off by default: sends the recording's speech to your own server. See [[Transcription#use-your-own-transcription-server]]. |
 | **Spoken language** | Auto-detect, or a fixed default language |
 | **Models** | The S–D tiered catalog. **Download**, select or remove models. |
 

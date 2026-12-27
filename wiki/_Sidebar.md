@@ -9,6 +9,7 @@
 - [[Meeting Details]]
 - [[Meetings List and Search]]
 - [[AI Summaries]]
+- [[Agent Chat]]
 - [[Calendar Integration]]
 - [[GitLab Sharing]]
 - [[Settings]]

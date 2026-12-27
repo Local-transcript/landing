@@ -38,4 +38,4 @@ Each step is explained in detail in [[Recording a Meeting]], [[Transcription]] a
 - Meetings, transcripts and settings are stored **inside the app** on this computer.
 - Each finished meeting is also copied to a normal folder you can browse:
   `~/Documents/Local Transcribe/<title-id>/` (audio, transcript, manifest). You can turn this off and open the folder from [[Settings#app]].
-- Nothing is uploaded unless you turn on an integration yourself. See [[Privacy]].
+- Nothing is uploaded unless you turn on an integration or set up a transcription server yourself. See [[Privacy]].

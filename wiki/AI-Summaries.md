@@ -15,7 +15,7 @@ Local Transcriber can turn a transcript into a **summary**, **key points** and *
 | **Claude Code** | Anthropic | Runs headless on this machine with your own login. |
 | **Custom** | Wherever you point it | Set every field yourself. |
 
-> ⚠️ This is the one feature that sends **transcript text** off your device, unless you use local Ollama. Audio is never sent.
+> ⚠️ Summaries send **transcript text** off your device, unless you use local Ollama. They never send audio. Audio leaves your computer only if you set up a [[transcription server|Transcription#use-your-own-transcription-server]].
 
 ## Fields
 
