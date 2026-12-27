@@ -31,7 +31,7 @@
     <div class="ht" aria-hidden="true"></div>
     <div>
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated: 19 December 2026</p>
+      <p class="updated">Last updated: 23 December 2026</p>
     </div>
     <div class="lang" role="group" aria-label="Language"><button data-lang="en" lang="en" aria-pressed="true">English</button><button data-lang="es" lang="es" aria-pressed="false">Español</button></div>
   </section>
@@ -69,13 +69,14 @@
         <p>If you email us, we use your address and message only to reply, and delete them when the conversation is finished unless we need to keep them for a legal claim. <b>Legal basis:</b> your request (Art. 6(1)(b)) and our legitimate interest in answering (Art. 6(1)(f) GDPR). Issues and discussions you open on GitHub are public and governed by GitHub's terms.</p>
       </div></section>
       <section class="sect" id="en-3"><h2><span>3</span><span>The desktop app</span></h2><div class="bd">
-        <p>The app has no account, no analytics and no telemetry. Recordings, transcripts, summaries and settings are stored only on your computer. <b>We do not receive any of it.</b> The app connects to the internet only in these cases:</p>
+        <p>The app has no account, no analytics and no telemetry. The app stores recordings, transcripts, summaries and settings only on your computer. <b>We do not receive any of it.</b> The app connects to the internet only in these cases:</p>
         <ul>
         <li><b>Update check</b> — automatic updates are off for now. Version 0.2.0 contacts GitHub only if you click “Check for updates” or turned on the launch check in <b>Settings → App → Updates</b> (off by default) — it reads a small file from GitHub, and GitHub sees your IP address. Later versions don't check at all; you update by downloading the new version.</li>
         <li><b>Speech-model download</b> — the first time you transcribe, the app downloads the speech model you chose from Hugging Face (<code>huggingface.co</code>), which sees your IP address.</li>
         <li><b>Integrations you switch on</b> — GitLab, calendar (CalDAV, Microsoft 365/Graph, Exchange EWS) and remote LLM endpoints. They are off by default and send text (never audio) only to the servers <i>you</i> configure, under your agreement with those providers. We are not involved in, and have no access to, that data.</li>
+        <li><b>Your own transcription server</b> — audio stays on your computer unless you set one up; it is off until then. When it is on, the app sends the recording's speech to that server as WAV audio, with silence left out, when you click “Transcribe”, or after each recording if you turned on <b>Transcribe after recording</b>. “Test connection” sends one second of silence. This audio goes only to the server address <i>you</i> enter; we have no access to it.</li>
         </ul>
-        <p>Passwords and tokens you enter for integrations are stored locally on your computer.</p>
+        <p>Passwords, tokens and keys you enter for integrations or your transcription server are stored locally on your computer.</p>
       </div></section>
       <section class="sect" id="en-4"><h2><span>4</span><span>Recipients and international transfers</span></h2><div class="bd">
         <p>The only service provider processing data for us is Vercel (hosting, statistics, performance). Vercel is based in the USA; transfers rely on the EU–US Data Privacy Framework and/or the European Commission's Standard Contractual Clauses included in Vercel's Data Processing Addendum. GitHub and Hugging Face receive requests directly from your browser or app as independent controllers. We do not sell or share data with anyone else, and we do not use it for advertising or profiling.</p>
@@ -103,7 +104,7 @@
     <div class="ht" aria-hidden="true"></div>
     <div>
       <h1>Política de privacidad</h1>
-      <p class="updated">Última actualización: 19 de diciembre de 2026</p>
+      <p class="updated">Última actualización: 23 de diciembre de 2026</p>
     </div>
     <div class="lang" role="group" aria-label="Idioma"><button data-lang="en" lang="en" aria-pressed="false">English</button><button data-lang="es" lang="es" aria-pressed="true">Español</button></div>
   </section>
@@ -141,13 +142,14 @@
         <p>Si nos escribes, usamos tu dirección y tu mensaje solo para responderte y los borramos al terminar la conversación, salvo que debamos conservarlos ante una posible reclamación. <b>Base jurídica:</b> tu solicitud (art. 6.1.b) y nuestro interés legítimo en responder (art. 6.1.f RGPD). Las incidencias y debates que abras en GitHub son públicos y se rigen por las condiciones de GitHub.</p>
       </div></section>
       <section class="sect" id="es-3"><h2><span>3</span><span>La aplicación de escritorio</span></h2><div class="bd">
-        <p>La aplicación no tiene cuentas, ni analítica, ni telemetría. Las grabaciones, transcripciones, resúmenes y ajustes se guardan solo en tu ordenador. <b>No recibimos nada de ello.</b> La aplicación solo se conecta a internet en estos casos:</p>
+        <p>La aplicación no tiene cuentas, ni analítica, ni telemetría. La aplicación guarda las grabaciones, transcripciones, resúmenes y ajustes solo en tu ordenador. <b>No recibimos nada de ello.</b> La aplicación solo se conecta a internet en estos casos:</p>
         <ul>
         <li><b>Comprobación de actualizaciones</b>: las actualizaciones automáticas están desactivadas por ahora. La versión 0.2.0 solo contacta con GitHub si pulsas «Check for updates» (Buscar actualizaciones) o activaste la comprobación al inicio en <b>Settings → App → Updates</b> (Ajustes → Aplicación → Actualizaciones; desactivada por defecto): lee un pequeño archivo de GitHub, que ve tu dirección IP. Las versiones posteriores no comprueban nada; actualizas descargando la nueva versión.</li>
         <li><b>Descarga del modelo de voz</b>: la primera vez que transcribes, la aplicación descarga el modelo elegido desde Hugging Face (<code>huggingface.co</code>), que ve tu dirección IP.</li>
         <li><b>Integraciones que tú activas</b>: GitLab, calendario (CalDAV, Microsoft 365/Graph, Exchange EWS) y modelos de lenguaje remotos. Vienen desactivadas y envían texto (nunca audio) solo a los servidores que <i>tú</i> configuras, según tu relación con esos proveedores. No intervenimos ni tenemos acceso a esos datos.</li>
+        <li><b>Tu propio servidor de transcripción</b>: el audio se queda en tu ordenador salvo que configures uno; hasta entonces está desactivado. Cuando está activado, la aplicación envía a ese servidor la voz de la grabación como audio WAV, sin los silencios, cuando pulsas «Transcribe» (Transcribir), o después de cada grabación si activaste <b>Transcribe after recording</b> (Transcribir después de grabar). «Test connection» (Probar conexión) envía un segundo de silencio. Este audio va solo a la dirección del servidor que <i>tú</i> introduces; no tenemos acceso a él.</li>
         </ul>
-        <p>Las contraseñas y tokens de las integraciones se guardan localmente en tu ordenador.</p>
+        <p>Las contraseñas, tokens y claves de las integraciones o de tu servidor de transcripción se guardan localmente en tu ordenador.</p>
       </div></section>
       <section class="sect" id="es-4"><h2><span>4</span><span>Destinatarios y transferencias internacionales</span></h2><div class="bd">
         <p>El único proveedor que trata datos por nuestra cuenta es Vercel (alojamiento, estadísticas y rendimiento), con sede en EE. UU.; las transferencias se amparan en el Marco de Privacidad de Datos UE-EE. UU. y/o en las Cláusulas Contractuales Tipo de la Comisión Europea incluidas en su Acuerdo de Tratamiento de Datos. GitHub y Hugging Face reciben las peticiones directamente de tu navegador o de la aplicación como responsables independientes. No vendemos ni cedemos datos a nadie más, ni los usamos para publicidad o elaboración de perfiles.</p>
